@@ -233,20 +233,3 @@ button,input,select,textarea,summary{font-family:inherit}
 .card{background:var(--bg)}
 .card-img{position:relative}
 .card-img::after{content:"";position:absolute;inset:0;background:#f9f9f6;mix-blend-mode:multiply;pointer-events:none}
-
-/* title strip: Hebrew copy on the right, English title on the left */
-.brand-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:40px;align-items:end}
-.brand-split .brand{padding:0;justify-self:start;width:100%}
-.brand-split .brand svg{display:block;width:100%;height:auto}
-.brand-copy{text-align:right}
-.brand-copy p{margin:0 0 12px;max-width:460px;font-size:16px;line-height:1.7;margin-inline-start:0}
-.brand-copy p:last-child{margin-bottom:6px}
-.hero2-text{padding-inline:24px}
-@media (max-width:820px){
-  .brand-split{grid-template-columns:1fr;gap:18px}
-  .brand-split .brand{order:-1}
-  .hero2-text{padding-inline:14px}
-}
-
-.brand-strip{padding-bottom:28px}
-@media (max-width:820px){.brand-strip{padding-bottom:12px}}
