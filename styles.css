@@ -443,3 +443,6 @@ footer a{color:#fff}
 .coupon-applied{align-items:center}
 .coupon-applied .link{min-height:44px}
 .warn-note{margin:0;font-size:13px;line-height:1.6;font-weight:700;border:1px solid #111;padding:10px 14px}
+
+.vid-float{width:144px}
+@media (max-width:640px){.vid-float{width:124px}}
