@@ -84,7 +84,6 @@ button,input,select,textarea,summary{font-family:inherit}
 .buy:hover{background:var(--red)}
 
 /* ---- events ------------------------------------------------------------ */
-.events-text p{max-width:var(--read)}
 .event-form label,.event-form fieldset{font-size:13px;display:flex;flex-direction:column;gap:4px}
 .event-form fieldset{grid-column:1/-1;border:0;padding:0;margin:0}
 .event-form legend{padding:0;font-size:13px;margin-bottom:4px}
@@ -99,8 +98,6 @@ button,input,select,textarea,summary{font-family:inherit}
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}
 .faq summary{cursor:pointer;font-weight:700;font-size:16px}
 .faq p{margin:10px 0 0}
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover}
 footer{text-align:center;padding:40px var(--gutter);font-size:13px}
 footer p{margin:4px 0}
 .warn{font-weight:700}
@@ -165,7 +162,6 @@ footer p{margin:4px 0}
 /* very wide screens: keep line lengths and image sizes sensible */
 @media (min-width:1700px){
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .gallery{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 
 /* tablet and below: stack the two-column blocks, keep the same gutters */
@@ -180,7 +176,6 @@ footer p{margin:4px 0}
   .products-copy,.products-title{grid-column:1/-1}
   .products-title{order:-1}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .co-grid{grid-template-columns:1fr}
   .tagline{font-size:16px;letter-spacing:.15em}
 }
@@ -302,15 +297,9 @@ footer p{margin:4px 0}
 
 /* events strip: text on the right, form in the left half, ruled like the rest of the site */
 .events-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #111}
-.events-text{padding-block:56px;padding-inline-start:var(--gutter);padding-inline-end:var(--gap);display:flex;flex-direction:column;justify-content:center}
-.events-text .display{margin-bottom:20px}
-.events-text p{max-width:var(--read);margin:0 0 12px}
-.events-strip .event-form{padding-block:56px;padding-inline-start:var(--gap);padding-inline-end:var(--gutter);border-inline-start:1px solid #111;align-content:center}
 .faq h1{font-size:28px;font-weight:700;margin:16px 0 24px}
 @media (max-width:900px){
   .events-strip{grid-template-columns:1fr}
-  .events-text{padding:36px var(--gutter) 28px}
-  .events-strip .event-form{padding:28px var(--gutter) 36px;border-inline-start:0;border-top:1px solid #111}
 }
 .event-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
 .events-text .display{direction:ltr;text-align:right}
@@ -323,3 +312,27 @@ footer p{margin:4px 0}
 .brand-mini{border-bottom-color:#111}
 
 .vid-handle{font-weight:300}
+
+
+/* events: photo on the right, text above the form on the left */
+.events-img{position:relative;overflow:hidden;min-height:420px}
+.events-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.events-content{display:flex;flex-direction:column;justify-content:center;gap:32px;padding-block:56px;padding-inline-start:var(--gap);padding-inline-end:var(--gutter);border-inline-start:1px solid #111}
+.events-text .display{margin-bottom:20px}
+.events-text p{max-width:var(--read);margin:0 0 12px}
+.events-content .event-form{padding:0;border:0}
+
+/* gallery: ruled cells, names under the photos, runs by itself */
+.gal{--cell:clamp(170px,16.66vw,340px);overflow:hidden;direction:ltr;border-bottom:1px solid #111}
+.gal-track{display:flex;width:max-content;animation:gal-run calc(var(--n,11) * 4s) linear infinite}
+.gal:hover .gal-track{animation-play-state:paused}
+.gal-cell{flex:0 0 var(--cell);margin:0;padding:18px 16px 0;border-right:1px solid #111;text-align:center;background:var(--bg)}
+.gal-cell img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.gal-cell figcaption{padding:18px 4px 22px;font-size:16px;line-height:1.3;direction:rtl}
+@keyframes gal-run{to{transform:translateX(-50%)}}
+@media (max-width:900px){
+  .events-img{min-height:0;aspect-ratio:4/5}
+  .events-content{padding:28px var(--gutter) 36px;border-inline-start:0;border-top:1px solid #111}
+}
+@media (max-width:640px){.gal{--cell:44vw}}
+@media (prefers-reduced-motion:reduce){.gal-track{animation:none}.gal{overflow-x:auto}}
