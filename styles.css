@@ -275,3 +275,5 @@ footer p{margin:4px 0}
   .buy-row .buy-step:last-child{grid-area:plus}
 }
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.buy-n{margin-right:8px;font-weight:700}

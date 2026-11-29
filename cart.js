@@ -67,7 +67,10 @@
       var qty = 1, timer, label = b.textContent.trim();
       var row = el("div", "buy-row"), minus = el("button", "buy-step", "\u2212"), plus = el("button", "buy-step", "+");
       minus.type = plus.type = "button"; minus.setAttribute("aria-label", "הפחתת כמות"); plus.setAttribute("aria-label", "הגדלת כמות");
-      function paint() { b.textContent = qty > 1 ? label + " (" + qty + ")" : label; }
+      function paint() {
+        b.textContent = label;
+        if (qty > 1) { var n = document.createElement("bdi"); n.className = "buy-n"; n.dir = "ltr"; n.textContent = "\u00d7" + qty; b.appendChild(n); }
+      }
       minus.addEventListener("click", function () { qty = Math.max(1, qty - 1); paint(); });
       plus.addEventListener("click", function () { qty = Math.min(20, qty + 1); paint(); });
       b.parentNode.insertBefore(row, b); row.appendChild(minus); row.appendChild(b); row.appendChild(plus);
