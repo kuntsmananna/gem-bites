@@ -82,6 +82,13 @@
       "image": "images/07.webp",
       "offer": true,
       "maxQty": 1
+    },
+    {
+      "id": "test-1",
+      "name": "בדיקה",
+      "price": 1,
+      "image": "images/18.webp",
+      "maxQty": 1
     }
   ],
   "pickupPoints": [
