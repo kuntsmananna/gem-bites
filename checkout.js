@@ -60,7 +60,7 @@
     cfg = d;
     var min = addBusinessDays(new Date(), d.minBusinessDays);
     form.date.min = iso(min);
-    document.getElementById("date-hint").textContent = "התאריך המוקדם ביותר: " + min.toLocaleDateString("he-IL") + " (" + d.minBusinessDays + " ימי עסקים מראש).";
+    document.getElementById("date-hint").textContent = d.minBusinessDays + " ימי עסקים מראש. התאריך המוקדם ביותר: " + min.toLocaleDateString("he-IL") + ".";
     lines(); refresh(); couponBox();
   });
   form.addEventListener("change", function (e) { if (e.target.name === "delivery") refresh(); });
