@@ -540,3 +540,7 @@ footer a:has(.ig-ico){display:inline-flex;align-items:center;gap:6px;vertical-al
 .qty-fixed{display:flex;align-items:center;justify-content:center;border:1px solid #111;min-width:40px;height:40px}
 .upsell-name{flex-wrap:wrap;row-gap:0}
 .upsell-name bdi{white-space:nowrap}
+
+/* Wix logo smaller than the rest; thin black outline around the video window */
+.logo-cell img[src*="logo-wix"]{max-height:52%}
+.vid-float{border:1px solid #111}
