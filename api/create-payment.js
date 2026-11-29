@@ -2,6 +2,7 @@
 // Prices are re-computed here from products.json; nothing from the browser is trusted for amounts.
 // Without SUMIT_COMPANY_ID / SUMIT_API_KEY it runs in demo mode and charges nothing.
 const catalog = require("../products.json");
+const coupons = require("./_coupons");
 
 const clean = (v, max = 200) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
 
@@ -32,7 +33,14 @@ module.exports = async (req, res) => {
   if (delivery === "משלוח" && !clean(b.street)) return res.status(400).json({ error: "חסרה כתובת" });
 
   const shipping = delivery === "משלוח" ? catalog.shipping.telAviv : 0;
-  const total = lines.reduce((s, l) => s + l.p.price * l.qty, 0) + shipping;
+  const subtotal = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
+  let discount = 0, couponCode = "";
+  if (clean(b.coupon, 40)) {
+    const r = coupons.apply(b.coupon, subtotal);
+    if (!r.ok) return res.status(400).json({ error: r.error });
+    discount = r.discount; couponCode = r.code;
+  }
+  const total = subtotal - discount + shipping;
   const { SUMIT_COMPANY_ID, SUMIT_API_KEY, SITE_URL } = process.env;
   if (!SUMIT_COMPANY_ID || !SUMIT_API_KEY) return res.status(200).json({ demo: true, total });
 
@@ -41,6 +49,7 @@ module.exports = async (req, res) => {
   const description = [
     `הזמנה ${orderId}`, `${delivery} בתאריך ${date}`,
     delivery === "משלוח" ? `כתובת: ${clean(b.street)}, תל אביב-יפו` : `נקודת איסוף: ${pickup}`,
+    couponCode && `קופון: ${couponCode} (-₪${discount})`,
     clean(b.notes, 300) && `הערה: ${clean(b.notes, 300)}`,
   ].filter(Boolean).join(" | ");
 
@@ -50,6 +59,7 @@ module.exports = async (req, res) => {
     Credentials: { CompanyID: Number(SUMIT_COMPANY_ID), APIKey: SUMIT_API_KEY },
     Customer: { Name: `${first} ${last}`, Phone: phone, EmailAddress: email, Address: delivery === "משלוח" ? clean(b.street) : "", City: delivery === "משלוח" ? "תל אביב-יפו" : "", ExternalIdentifier: phone },
     Items: lines.map((l) => ({ Item: { Name: l.p.summitName || l.p.name }, Quantity: l.qty, UnitPrice: l.p.price }))
+      .concat(discount ? [{ Item: { Name: `קופון ${couponCode}` }, Quantity: 1, UnitPrice: -discount }] : [])
       .concat(shipping ? [{ Item: { Name: "משלוח בתל אביב" }, Quantity: 1, UnitPrice: shipping }] : []),
     VATIncluded: true,
     DocumentDescription: description,

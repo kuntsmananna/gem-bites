@@ -22,21 +22,46 @@
     var m = mode(), addr = document.getElementById("addr"), city = form.city;
     document.getElementById("pickup-wrap").hidden = m !== "איסוף";
     document.getElementById("elsewhere-hint").hidden = m !== "מחוץ";
+    document.getElementById("delivery-warning").hidden = m === "איסוף";
     addr.hidden = m === "איסוף";
     form.street.required = city.required = m !== "איסוף";
     if (m === "משלוח") { city.value = TA; city.readOnly = true; }
     else { city.readOnly = false; if (m === "מחוץ" && city.value === TA) city.value = ""; }
     document.getElementById("co-ship").textContent = m === "משלוח" ? "₪" + cfg.shipping.telAviv : m === "איסוף" ? "חינם" : "יתואם בוואטסאפ";
-    var total = GemsCart.subtotal() + shipCost();
+    var disc = GemsCart.discount(), code = GemsCart.couponCode();
+    document.getElementById("co-disc-row").hidden = !disc;
+    document.getElementById("co-disc-label").textContent = "הנחה";
+    document.getElementById("co-disc").textContent = "\u2212\u20aa" + disc;
+    var total = GemsCart.subtotal() - disc + shipCost();
     document.getElementById("co-total").textContent = "₪" + total + (m === "מחוץ" ? " + משלוח" : "");
     pay.textContent = m === "מחוץ" ? "לתיאום בוואטסאפ ←" : "לתשלום ←";
   }
+  function couponBox() {
+    var box = document.getElementById("co-coupon"); if (!box) return;
+    box.textContent = "";
+    if (GemsCart.couponCode()) {
+      var row = document.createElement("div"); row.className = "cart-sum coupon-applied";
+      var s = document.createElement("span"); s.textContent = "קופון " + GemsCart.couponCode();
+      var b = document.createElement("button"); b.type = "button"; b.className = "link"; b.textContent = "הסרה"; b.addEventListener("click", GemsCart.removeCoupon);
+      row.appendChild(s); row.appendChild(b); box.appendChild(row); return;
+    }
+    var f = document.createElement("form"); f.className = "coupon-form"; f.noValidate = true;
+    var l = document.createElement("label"); l.htmlFor = "co-coupon-input"; l.textContent = "קוד קופון";
+    var r = document.createElement("div"); r.className = "coupon-row";
+    var i = document.createElement("input"); i.id = "co-coupon-input"; i.type = "text"; i.autocomplete = "off"; i.maxLength = 40;
+    var bt = document.createElement("button"); bt.type = "submit"; bt.className = "coupon-btn"; bt.textContent = "החלה";
+    var m = document.createElement("p"); m.className = "coupon-msg"; m.setAttribute("role", "alert");
+    r.appendChild(i); r.appendChild(bt); f.appendChild(l); f.appendChild(r); f.appendChild(m);
+    f.addEventListener("submit", function (e) { e.preventDefault(); bt.disabled = true; GemsCart.applyCode(i.value, true).then(function (ok) { bt.disabled = false; if (!ok) m.textContent = "קוד הקופון לא תקין או שאינו תקף להזמנה זו"; }); });
+    box.appendChild(f);
+  }
+  GemsCart.onChange(function () { if (cfg) { lines(); refresh(); couponBox(); } });
   GemsCart.ready.then(function (d) {
     cfg = d;
     var min = addBusinessDays(new Date(), d.minBusinessDays);
     form.date.min = iso(min);
     document.getElementById("date-hint").textContent = "התאריך המוקדם ביותר: " + min.toLocaleDateString("he-IL") + " (" + d.minBusinessDays + " ימי עסקים מראש).";
-    lines(); refresh();
+    lines(); refresh(); couponBox();
   });
   form.addEventListener("change", function (e) { if (e.target.name === "delivery") refresh(); });
   function whatsapp(d) {
@@ -57,6 +82,7 @@
     pay.disabled = true; pay.textContent = "מעבירים לתשלום…";
     var body = { items: GemsCart.lines().map(function (l) { return { id: l.id, qty: l.qty }; }) };
     ["first", "last", "phone", "email", "delivery", "pickup", "street", "city", "date", "notes"].forEach(function (k) { body[k] = d.get(k) || ""; });
+    body.coupon = GemsCart.couponCode();
     fetch("/api/create-payment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {

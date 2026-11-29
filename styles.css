@@ -430,3 +430,16 @@ footer a{color:#fff}
 
 /* no stacked rules: the about grid starts right under the title bar's own line */
 .about>.ab-row:first-child{border-top:0}
+
+/* coupon */
+.coupon-form{margin:0 0 12px}
+.coupon-form label{display:block;font-size:13px;margin-bottom:6px}
+.coupon-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.coupon-row input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid #111;background:transparent;border-radius:0;text-transform:uppercase;direction:ltr;text-align:start}
+.coupon-btn{min-height:44px;padding:0 22px;background:#fff;color:#111;border:1px solid #111;font:inherit;font-size:16px;cursor:pointer}
+.coupon-btn:hover{background:#111;color:#fff}
+.coupon-btn:disabled{opacity:.6;cursor:default}
+.coupon-msg{margin:6px 0 0;min-height:1.4em;font-size:13px;color:var(--red)}
+.coupon-applied{align-items:center}
+.coupon-applied .link{min-height:44px}
+.warn-note{margin:0;font-size:13px;line-height:1.6;font-weight:700;border:1px solid #111;padding:10px 14px}

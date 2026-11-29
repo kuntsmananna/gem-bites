@@ -1,8 +1,8 @@
 /* GEMS cart: localStorage + slide-in drawer. Prices are display-only; the server re-prices from products.json. */
 (function () {
-  var KEY = "gems_cart_v1", catalog = {}, ready;
+  var KEY = "gems_cart_v1", CKEY = "gems_coupon_v1", catalog = {}, ready, coupon = null, couponMsg = "", listeners = [], timer2;
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-  function write(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} render(); }
+  function write(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} render(); if (coupon) { clearTimeout(timer2); timer2 = setTimeout(function () { applyCode(coupon.code, true); }, 250); } }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function lines() {
     var c = read();
@@ -10,6 +10,24 @@
       .map(function (id) { return { id: id, qty: c[id], p: catalog[id] }; });
   }
   function subtotal() { return lines().reduce(function (s, l) { return s + l.p.price * l.qty; }, 0); }
+  function discount() { return coupon ? Math.min(coupon.discount, subtotal()) : 0; }
+  function items() { return lines().map(function (l) { return { id: l.id, qty: l.qty }; }); }
+  function saved() { try { return localStorage.getItem(CKEY) || ""; } catch (e) { return ""; } }
+  function save(code) { try { if (code) localStorage.setItem(CKEY, code); else localStorage.removeItem(CKEY); } catch (e) {} }
+  function applyCode(code, silent) {
+    code = String(code || "").trim();
+    if (!code) { couponMsg = "נא להזין קוד קופון"; render(); return Promise.resolve(false); }
+    if (!lines().length) { coupon = null; render(); return Promise.resolve(false); }
+    return fetch("/api/coupon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code, items: items() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.valid) { coupon = { code: j.code, discount: j.discount }; couponMsg = ""; save(j.code); }
+        else { coupon = null; save(""); couponMsg = silent ? "" : j.error || "קוד הקופון לא תקין"; }
+        render(); return !!j.valid;
+      })
+      .catch(function () { if (!silent) couponMsg = "לא הצלחנו לבדוק את הקופון, נסו שוב"; render(); return false; });
+  }
+  function removeCoupon() { coupon = null; couponMsg = ""; save(""); render(); }
   function count() { return lines().reduce(function (s, l) { return s + l.qty; }, 0); }
   function setQty(id, q) { var c = read(); if (q <= 0) delete c[id]; else c[id] = Math.min(q, 50); write(c); }
   function add(id, n) { var c = read(); setQty(id, (c[id] || 0) + (n || 1)); }
@@ -30,6 +48,7 @@
   function render() {
     var n = count();
     document.querySelectorAll(".cart-count").forEach(function (b) { b.textContent = n; b.hidden = n === 0; });
+    listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
     if (!body) return;
     body.textContent = ""; foot.textContent = "";
     var ls = lines();
@@ -49,9 +68,26 @@
       var rm = el("button", "link", "הסרה"); rm.type = "button"; rm.addEventListener("click", function () { setQty(l.id, 0); }); ctl.appendChild(rm);
       info.appendChild(ctl); row.appendChild(info); body.appendChild(row);
     });
-    var sub = el("div", "cart-sum"); sub.appendChild(el("span", null, "סכום ביניים")); sub.appendChild(el("strong", null, "₪" + subtotal())); foot.appendChild(sub);
-    foot.appendChild(el("p", "cart-ship", "משלוח בתל אביב ₪60 · איסוף חינם. נבחר בקופה."));
+    var sub = el("div", "cart-sum"); sub.appendChild(el("span", null, "סכום ביניים")); sub.appendChild(el("strong", null, "\u20aa" + subtotal())); foot.appendChild(sub);
+    if (coupon) {
+      var cp = el("div", "cart-sum coupon-applied"); cp.appendChild(el("span", null, "קופון " + coupon.code));
+      var rmc = el("button", "link", "הסרה"); rmc.type = "button"; rmc.addEventListener("click", removeCoupon); cp.appendChild(rmc); foot.appendChild(cp);
+      var ds = el("div", "cart-sum"); ds.appendChild(el("span", null, "הנחה")); var dv = el("strong", null, "\u2212\u20aa" + discount()); dv.dir = "ltr"; ds.appendChild(dv); foot.appendChild(ds);
+      var tt = el("div", "cart-sum cart-total"); tt.appendChild(el("span", null, "סה״כ")); tt.appendChild(el("strong", null, "\u20aa" + (subtotal() - discount()))); foot.appendChild(tt);
+    } else {
+      foot.appendChild(couponForm());
+    }
     var go = el("a", "btn-dark cart-go", "מעבר לקופה ←"); go.href = "/checkout"; foot.appendChild(go);
+  }
+  function couponForm() {
+    var f = el("form", "coupon-form"); f.noValidate = true;
+    var lab = el("label", null, "קוד קופון"); lab.setAttribute("for", "coupon-input");
+    var row = el("div", "coupon-row"), inp = el("input"); inp.id = "coupon-input"; inp.type = "text"; inp.autocomplete = "off"; inp.autocapitalize = "characters"; inp.spellcheck = false; inp.maxLength = 40;
+    var b = el("button", "coupon-btn", "החלה"); b.type = "submit";
+    row.appendChild(inp); row.appendChild(b); f.appendChild(lab); f.appendChild(row);
+    var msg = el("p", "coupon-msg", couponMsg); msg.setAttribute("role", "alert"); f.appendChild(msg);
+    f.addEventListener("submit", function (e) { e.preventDefault(); b.disabled = true; applyCode(inp.value, false).then(function () { b.disabled = false; }); });
+    return f;
   }
   function open() { drawer.classList.add("open"); backdrop.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); }
   function close() { drawer.classList.remove("open"); backdrop.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); }
@@ -59,7 +95,7 @@
   ready = fetch("/products.json").then(function (r) { return r.json(); }).then(function (d) {
     d.products.forEach(function (p) { catalog[p.id] = p; }); return d;
   });
-  window.GemsCart = { ready: ready, lines: lines, subtotal: subtotal, clear: function () { write({}); }, read: read };
+  window.GemsCart = { ready: ready, lines: lines, subtotal: subtotal, discount: discount, couponCode: function () { return coupon ? coupon.code : ""; }, applyCode: applyCode, removeCoupon: removeCoupon, onChange: function (fn) { listeners.push(fn); }, clear: function () { coupon = null; save(""); write({}); }, read: read };
   document.addEventListener("DOMContentLoaded", function () {
     build();
     var live = el("div", "sr-only"); live.setAttribute("aria-live", "polite"); document.body.appendChild(live);
@@ -84,6 +120,6 @@
       });
     });
     document.querySelectorAll("[data-cart-open]").forEach(function (b) { b.addEventListener("click", open); });
-    ready.then(render);
+    ready.then(function () { render(); var s = saved(); if (s) applyCode(s, true); });
   });
 })();

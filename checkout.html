@@ -33,6 +33,7 @@
       <label class="opt"><input type="radio" name="delivery" value="איסוף"> איסוף עצמי – חינם (רפידים 8 תל אביב, או ניצנה 20 יפו)</label>
       <label class="opt"><input type="radio" name="delivery" value="מחוץ"> משלוח מחוץ לתל אביב – מתואם בוואטסאפ, בחיוב שונה</label>
       <label id="pickup-wrap" hidden>נקודת איסוף*<select name="pickup"><option>רפידים 8, תל אביב</option><option>ניצנה 20, יפו</option></select></label>
+      <p class="warn-note" id="delivery-warning">חייבים להיות בבית כדי לקבל את המשלוח. לא משאירים ליד הדלת, המוצר רגיש לחום.</p>
       <p class="hint" id="elsewhere-hint" hidden>משלוח מחוץ לתל אביב לא משלמים באתר. בלחיצה נפתח וואטסאפ עם פרטי ההזמנה, ואנחנו נחזור עם מחיר המשלוח.</p>
     </fieldset>
     <fieldset class="co-sec"><legend>פרטי המזמינה</legend>
@@ -50,7 +51,7 @@
       </div>
       <label>תאריך אספקה*<input name="date" type="date" required></label>
       <p class="hint" id="date-hint"></p>
-      <label>ברכה או הערה להזמנה<textarea name="notes" rows="2"></textarea></label>
+      <label>הערות להזמנה<textarea name="notes" rows="2"></textarea></label>
     </fieldset>
     <label class="opt"><input type="checkbox" name="agree" required> אני בת/בן 18 ומעלה, וקראתי את <a href="/terms">תנאי השימוש</a>. המוצרים מכילים אלכוהול.</label>
     <p class="form-note" id="co-note" role="alert"></p>
@@ -58,9 +59,11 @@
   <aside class="co-side">
     <div class="co-box"><h2>סיכום הזמנה</h2><div id="co-lines"></div>
       <div class="cart-sum"><span>סכום ביניים</span><strong id="co-sub">₪0</strong></div>
+      <div class="cart-sum" id="co-disc-row" hidden><span id="co-disc-label">הנחה</span><strong id="co-disc" dir="ltr">−₪0</strong></div>
       <div class="cart-sum"><span>משלוח</span><span id="co-ship">₪60</span></div>
       <div class="cart-sum cart-total"><span>סה״כ לתשלום</span><strong id="co-total">₪0</strong></div>
     </div>
+    <div id="co-coupon"></div>
     <p class="hint">התשלום מתבצע בעמוד מאובטח של Summit. פרטי הכרטיס לא עוברים דרך האתר שלנו ולא נשמרים אצלנו.</p>
     <button class="btn-pay" type="submit" form="co-form" id="co-pay">לתשלום ←</button>
   </aside>
