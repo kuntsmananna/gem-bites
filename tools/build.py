@@ -45,7 +45,7 @@ HEAD = '''<!doctype html>
   <a class="logo" href="/" aria-label="GEMS">GEMS</a>
   <a class="tagline" href="/">EAT YOUR DRINK!</a>
   <nav><a href="/#products">מארזים</a><a href="/#events">אירועים</a><a href="/#faq">שאלות</a></nav>
-  <button class="wa-top" data-product="GEMS Gift Card">Gift Card 🎀</button>
+  <button class="cart-btn" type="button" data-cart-open aria-label="פתיחת העגלה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>העגלה</span><span class="cart-count" hidden>0</span></button>
 </header>
 '''
 FOOT = '''<footer>
@@ -54,6 +54,7 @@ FOOT = '''<footer>
   <p class="small">© 2026 GEMS. כל הזכויות שמורות.</p>
   <p class="links"><a href="/terms.html">תנאי שימוש</a> · <a href="/privacy.html">מדיניות פרטיות</a> · <a href="https://wa.me/%s">וואטסאפ 050-3070778</a></p>
 </footer>
+<script src="cart.js"></script>
 <script src="script.js"></script>
 </body></html>''' % WA
 

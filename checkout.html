@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קופה ותשלום | GEMS</title>
+<meta name="description" content="קוביית קוקטייל בביס אחד – אוכלים את הדרינק במקום לשתות. מארזים, מתנות ואירועים בתל אביב והסביבה.">
+<meta property="og:title" content="קופה ותשלום | GEMS"><meta property="og:description" content="קוביית קוקטייל בביס אחד – אוכלים את הדרינק במקום לשתות. מארזים, מתנות ואירועים בתל אביב והסביבה.">
+<meta property="og:image" content="images/02.webp"><meta property="og:locale" content="he_IL">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="GEMS">GEMS</a>
+  <a class="tagline" href="/">EAT YOUR DRINK!</a>
+  <nav><a href="/#products">מארזים</a><a href="/#events">אירועים</a><a href="/#faq">שאלות</a></nav>
+  <button class="cart-btn" type="button" data-cart-open aria-label="פתיחת העגלה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>העגלה</span><span class="cart-count" hidden>0</span></button>
+</header>
+
+<main class="co">
+<h1 class="display">הזמנה ותשלום</h1>
+<div class="co-grid">
+  <form id="co-form" class="co-form" novalidate>
+    <fieldset class="co-sec"><legend>איך תרצו לקבל?</legend>
+      <label class="opt"><input type="radio" name="delivery" value="משלוח" checked> משלוח עד הדלת (תל אביב והסביבה)</label>
+      <label class="opt"><input type="radio" name="delivery" value="איסוף"> איסוף עצמי – ניצנה 20, תל אביב</label>
+    </fieldset>
+    <fieldset class="co-sec"><legend>פרטי המזמינה</legend>
+      <div class="two">
+        <label>שם פרטי*<input name="first" autocomplete="given-name" required></label>
+        <label>שם משפחה*<input name="last" autocomplete="family-name" required></label>
+        <label>נייד*<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>אימייל לקבלה*<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+    </fieldset>
+    <fieldset class="co-sec"><legend>כתובת ומועד</legend>
+      <div class="two" id="addr">
+        <label>רחוב ומספר*<input name="street" autocomplete="street-address"></label>
+        <label>עיר*<input name="city" autocomplete="address-level2"></label>
+      </div>
+      <label>תאריך אספקה*<input name="date" type="date" required></label>
+      <p class="hint" id="date-hint"></p>
+      <label>ברכה או הערה להזמנה<textarea name="notes" rows="2"></textarea></label>
+    </fieldset>
+    <label class="opt"><input type="checkbox" name="agree" required> אני בת/בן 18 ומעלה, וקראתי את <a href="/terms">תנאי השימוש</a>. המוצרים מכילים אלכוהול.</label>
+    <p class="form-note" id="co-note" role="alert"></p>
+  </form>
+  <aside class="co-side">
+    <div class="co-box"><h2>סיכום הזמנה</h2><div id="co-lines"></div>
+      <div class="cart-sum"><span>סכום ביניים</span><strong id="co-sub">₪0</strong></div>
+      <div class="cart-sum"><span>משלוח</span><span id="co-ship">יתואם בוואטסאפ</span></div>
+    </div>
+    <p class="hint">התשלום מתבצע בעמוד מאובטח של Summit. פרטי הכרטיס לא עוברים דרך האתר שלנו ולא נשמרים אצלנו.</p>
+    <button class="btn-pay" type="submit" form="co-form" id="co-pay">לתשלום ←</button>
+  </aside>
+</div>
+</main>
+
+<footer>
+  <p class="warn">אזהרה: מכיל אלכוהול – נא להנות באחריות</p>
+  <p class="small">*הג׳לי מכיל אלכוהול – מומלץ להימנע מאכילה מופרזת.</p>
+  <p class="small">© 2026 GEMS. כל הזכויות שמורות.</p>
+  <p class="links"><a href="/terms.html">תנאי שימוש</a> · <a href="/privacy.html">מדיניות פרטיות</a> · <a href="https://wa.me/972503070778">וואטסאפ 050-3070778</a></p>
+</footer>
+<script src="cart.js"></script>
+<script src="checkout.js"></script>
+<script src="script.js"></script>
+</body></html>

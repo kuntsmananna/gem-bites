@@ -1,0 +1,64 @@
+// Creates a hosted payment page at Summit (sumit.co.il) and returns its URL.
+// Prices are re-computed here from products.json; nothing from the browser is trusted for amounts.
+// Without SUMIT_COMPANY_ID / SUMIT_API_KEY it runs in demo mode and charges nothing.
+const catalog = require("../products.json");
+
+const clean = (v, max = 200) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
+
+module.exports = async (req, res) => {
+  if (req.method !== "POST") return res.status(405).json({ error: "method" });
+  const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+
+  const byId = Object.fromEntries(catalog.products.map((p) => [p.id, p]));
+  const lines = (Array.isArray(b.items) ? b.items : [])
+    .map((i) => ({ p: byId[i && i.id], qty: Math.floor(Number(i && i.qty)) }))
+    .filter((l) => l.p && l.qty >= 1 && l.qty <= 50);
+  if (!lines.length) return res.status(400).json({ error: "העגלה ריקה" });
+
+  const first = clean(b.first, 60), last = clean(b.last, 60), phone = clean(b.phone, 30), email = clean(b.email, 120);
+  if (!first || !last || !phone || !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: "פרטים חסרים" });
+  const delivery = b.delivery === "איסוף" ? "איסוף" : "משלוח";
+  const date = clean(b.date, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ error: "תאריך לא תקין" });
+  const min = new Date(); min.setHours(0, 0, 0, 0); min.setDate(min.getDate() + catalog.minDaysAhead);
+  if (new Date(date) < min) return res.status(400).json({ error: `הזמנה מראש, לפחות ${catalog.minDaysAhead} ימים` });
+  if (delivery === "משלוח" && (!clean(b.street) || !clean(b.city))) return res.status(400).json({ error: "חסרה כתובת" });
+
+  const total = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
+  const { SUMIT_COMPANY_ID, SUMIT_API_KEY, SITE_URL } = process.env;
+  if (!SUMIT_COMPANY_ID || !SUMIT_API_KEY) return res.status(200).json({ demo: true, total });
+
+  const origin = SITE_URL || `https://${req.headers.host}`;
+  const orderId = "GEMS-" + Date.now().toString(36).toUpperCase();
+  const description = [
+    `הזמנה ${orderId}`, `${delivery} בתאריך ${date}`,
+    delivery === "משלוח" ? `כתובת: ${clean(b.street)}, ${clean(b.city)}` : "איסוף: ניצנה 20, תל אביב",
+    clean(b.notes, 300) && `הערה: ${clean(b.notes, 300)}`,
+  ].filter(Boolean).join(" | ");
+
+  // NOTE: field names follow Summit's "billing/payments/beginredirect" API as I know it;
+  // confirm against https://app.sumit.co.il/developers/api/ with one real test payment.
+  const payload = {
+    Credentials: { CompanyID: Number(SUMIT_COMPANY_ID), APIKey: SUMIT_API_KEY },
+    Customer: { Name: `${first} ${last}`, Phone: phone, EmailAddress: email, Address: clean(b.street), City: clean(b.city), ExternalIdentifier: phone },
+    Items: lines.map((l) => ({ Item: { Name: l.p.name }, Quantity: l.qty, UnitPrice: l.p.price })),
+    VATIncluded: true,
+    DocumentDescription: description,
+    ExternalIdentifier: orderId,
+    RedirectURL: `${origin}/success`,
+    CancelRedirectURL: `${origin}/checkout`,
+    SendDocumentByEmail: true,
+  };
+  try {
+    const r = await fetch("https://api.sumit.co.il/billing/payments/beginredirect/", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+    });
+    const j = await r.json();
+    const url = j && j.Data && j.Data.RedirectURL;
+    if (!url) { console.error("Summit refused", j && j.UserErrorMessage); return res.status(502).json({ error: "שירות התשלום לא זמין כרגע" }); }
+    return res.status(200).json({ url });
+  } catch (e) {
+    console.error("Summit error", e);
+    return res.status(502).json({ error: "שירות התשלום לא זמין כרגע" });
+  }
+};

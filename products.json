@@ -1,0 +1,19 @@
+{
+  "currency": "ILS",
+  "minDaysAhead": 4,
+  "shipping": null,
+  "products": [
+    {"id": "signature-30", "name": "30 GEMS Signature Box", "price": 450, "image": "images/04.webp"},
+    {"id": "fresh-30", "name": "30 GEMS Fresh Box", "price": 410, "image": "images/05.webp"},
+    {"id": "hot-30", "name": "30 GEMS Hot Box", "price": 410, "image": "images/06.webp"},
+    {"id": "mocktail-12", "name": "12 GEMS Mocktail Box", "price": 90, "image": "images/07.webp"},
+    {"id": "mix-12", "name": "12 GEMS Mix Box", "price": 180, "image": "images/08.webp"},
+    {"id": "fresh-12", "name": "12 GEMS Fresh Box", "price": 150, "image": "images/09.webp"},
+    {"id": "hot-12", "name": "12 GEMS Hot Box", "price": 150, "image": "images/10.webp"},
+    {"id": "mix-9", "name": "9 GEMS Mix Box", "price": 135, "image": "images/11.webp"},
+    {"id": "single-9", "name": "9 GEMS מארז טעם אחד", "price": 120, "image": "images/12.gif"},
+    {"id": "gift-card", "name": "GEMS Gift Card", "price": 100, "image": "images/14.webp"},
+    {"id": "tray-3tier", "name": "מגש שקוף 3 קומות", "price": 350, "image": "images/15.webp"},
+    {"id": "tray-mirror", "name": "מגש מראה מרובע", "price": 60, "image": "images/17.webp"}
+  ]
+}
