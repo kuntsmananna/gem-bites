@@ -10,6 +10,7 @@ tail = shell[shell.index("</main>")+len("</main>"):]
 def absolutize(t):  # pages live in /product/, so every relative URL becomes root-relative
     return re.sub(r'(href|src)="(?!/|https?:|#|mailto:|tel:)([^"]+)"', r'\1="/\2"', t)
 head, tail = absolutize(head), absolutize(tail)
+head = re.sub(r'<a class="brand-mini".*?</a>\s*', "", head, flags=re.S)   # product pages have no "EAT YOUR DRINK!" strip
 e = html.escape
 extra_images = {"single-9": ["images/p-single-9-2.webp", "images/p-single-9-3.webp"]}
 out = root/"product"; out.mkdir(exist_ok=True)
