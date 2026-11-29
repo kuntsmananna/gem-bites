@@ -1,12 +1,15 @@
+/* Latin letters: Helvetica Neue where installed (Apple devices); Hebrew: Assistant (Google Fonts) */
+@font-face{font-family:GemsText;font-weight:400;src:local("Helvetica Neue"),local("HelveticaNeue"),local("Helvetica"),local("Arial"),local("Liberation Sans");unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF}
+@font-face{font-family:GemsText;font-weight:700;src:local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Helvetica Bold"),local("Helvetica-Bold"),local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF}
 :root{--bg:#f6ebe7;--ink:#111;--red:#d9342b;--line:#e4d3ce}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Alef,system-ui,sans-serif;font-weight:400;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:GemsText,Assistant,system-ui,sans-serif;font-weight:400;line-height:1.7}
 img{max-width:100%;display:block}
 a{color:inherit}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:20px;padding:12px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
-.logo{font-family:Alef,sans-serif;font-weight:700;font-size:28px;letter-spacing:.06em;color:var(--red);text-decoration:none;line-height:1}
-.tagline{font-family:Alef,sans-serif;letter-spacing:.25em;font-size:20px;text-decoration:none;white-space:nowrap}
+.logo{font-family:GemsText,Assistant,sans-serif;font-weight:700;font-size:28px;letter-spacing:.06em;color:var(--red);text-decoration:none;line-height:1}
+.tagline{font-family:GemsText,Assistant,sans-serif;letter-spacing:.25em;font-size:20px;text-decoration:none;white-space:nowrap}
 .top nav{margin-inline-start:auto;display:flex;gap:22px;font-size:16px}
 .top nav a{text-decoration:none}
 .wa-top{font:inherit;font-size:13px;background:none;border:0;cursor:pointer}
@@ -14,7 +17,7 @@ a{color:inherit}
 .hero-tile{position:relative;display:block;height:min(62vh,560px);overflow:hidden}
 .hero-tile img{width:100%;height:100%;object-fit:cover}
 .hero-tile span{position:absolute;bottom:0;inset-inline-start:0;background:#000;color:#fff;font-size:13px;padding:8px 16px;font-weight:400}
-.display{font-family:Alef,sans-serif;font-weight:400;letter-spacing:.22em;text-transform:uppercase;line-height:1.35;margin:0 0 24px;font-size:48px}
+.display{font-family:GemsText,Assistant,sans-serif;font-weight:400;letter-spacing:.22em;text-transform:uppercase;line-height:1.35;margin:0 0 24px;font-size:48px}
 .center{text-align:center}
 .about{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;padding:56px 48px;max-width:1300px;margin:auto}
 .about-img img{mix-blend-mode:multiply;width:100%}
@@ -161,7 +164,7 @@ button,input,select,textarea,summary{font-family:inherit}
 .contact-nav{display:flex;align-items:center;gap:22px;font-size:16px}
 .contact-nav a{text-decoration:none}
 .brand{display:block;padding:20px 24px 0;color:#111}
-.brand svg{display:block;width:100%;height:auto;fill:currentColor;font-family:Alef,sans-serif;direction:ltr}
+.brand svg{display:block;width:100%;height:auto;fill:currentColor;font-family:GemsText,Assistant,sans-serif;direction:ltr}
 .brand-mini{display:flex;align-items:baseline;gap:20px;padding:16px 24px;text-decoration:none;border-bottom:1px solid var(--line)}
 .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:28px 24px 36px}
 .intro-text p{margin:0 0 8px;max-width:560px;font-size:13px;line-height:1.7}
