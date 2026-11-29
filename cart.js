@@ -69,6 +69,7 @@
       var rm = el("button", "link", "הסרה"); rm.type = "button"; rm.addEventListener("click", function () { setQty(l.id, 0); }); ctl.appendChild(rm);
       info.appendChild(ctl); row.appendChild(info); body.appendChild(row);
     });
+    var offers = upsellOffers(ls); if (offers.length) body.appendChild(upsellBlock(offers));
     var sub = el("div", "cart-sum"); sub.appendChild(el("span", null, "סכום ביניים")); sub.appendChild(el("strong", null, "\u20aa" + subtotal())); foot.appendChild(sub);
     if (coupon) {
       var cp = el("div", "cart-sum coupon-applied"); cp.appendChild(el("span", null, "קופון " + coupon.code));
@@ -79,6 +80,27 @@
       foot.appendChild(couponForm());
     }
     var go = el("a", "btn-dark cart-go", "מעבר לקופה ←"); go.href = "/checkout"; foot.appendChild(go);
+  }
+  function upsellOffers(ls) {
+    var ids = ls.map(function (l) { return l.id; });
+    if (ids.indexOf("happy-hour") !== -1) return [];            // already includes a Mocktail box and a mirror
+    var boxes = ls.reduce(function (s, l) { return l.id === "tray-mirror" ? s : s + l.qty; }, 0);
+    var out = [];
+    if (ids.indexOf("mocktail-12") === -1 && catalog["mocktail-12"]) out.push({ id: "mocktail-12", text: "בהריון, עם ילדים או מישהי שפחות מתאים לה אלכוהול? מארז מוקטייל ללא אלכוהול." });
+    if (boxes >= 2 && ids.indexOf("tray-mirror") === -1 && catalog["tray-mirror"]) out.push({ id: "tray-mirror", text: "מזמינות כמה מארזים? מגש מראה יעשה את ההגשה יפה יותר." });
+    return out;
+  }
+  function upsellBlock(offers) {
+    var wrap = el("div", "upsell"); wrap.appendChild(el("h3", "upsell-h", "אולי תרצו להוסיף"));
+    offers.forEach(function (o) {
+      var p = catalog[o.id], row = el("div", "upsell-row");
+      var img = el("img"); img.src = "/" + p.image; img.alt = ""; img.width = 56; img.height = 56;
+      var info = el("div", "upsell-info"); var nm = el("span", "upsell-name"); var nt = el("bdi", null, p.name); var pr = el("span", "upsell-price", "\u20aa" + p.price); nm.appendChild(nt); nm.appendChild(pr); info.appendChild(nm); info.appendChild(el("span", "upsell-text", o.text));
+      var b = el("button", "upsell-add", "הוספה"); b.type = "button"; b.setAttribute("aria-label", "הוספת " + p.name + " לעגלה");
+      b.addEventListener("click", function () { add(o.id, 1); });
+      row.appendChild(img); row.appendChild(info); row.appendChild(b); wrap.appendChild(row);
+    });
+    return wrap;
   }
   function couponForm() {
     var f = el("form", "coupon-form"); f.noValidate = true;

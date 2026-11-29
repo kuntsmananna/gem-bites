@@ -500,3 +500,17 @@ footer a{color:#fff}
 .event-form input[type=checkbox]{width:auto;min-height:0;padding:0;margin:0}
 .brand-q .radio{white-space:nowrap}
 .event-form .brand-q{flex-direction:row;flex-wrap:wrap;gap:6px 22px}
+
+
+/* cart upsell offers */
+.upsell{margin-top:6px}
+.upsell-h{margin:14px 0 8px;font-size:16px;font-weight:700}
+.upsell-row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid #111;padding:10px;margin-bottom:10px}
+.upsell-row img{width:56px;height:56px;object-fit:cover}
+.upsell-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.upsell-name{font-size:16px;font-weight:700}
+.upsell-text{font-size:13px;line-height:1.5}
+.upsell-add{min-height:44px;padding:0 16px;background:#fff;color:#111;border:1px solid #111;font:inherit;font-size:16px;cursor:pointer}
+.upsell-add:hover{background:#111;color:#fff}
+.upsell-name{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.upsell-price{font-weight:400;white-space:nowrap}
