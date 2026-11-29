@@ -499,3 +499,9 @@ footer a{color:#fff}
 .card-feature .card-img{aspect-ratio:1}
 .card-feature .card-note{font-size:13px}
 @media (max-width:900px){.card-feature{grid-column:span 1}.strip-9 .card:last-child:nth-child(odd){grid-column:1/-1}}
+
+.brand-q{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 22px}
+.brand-q legend{flex-basis:100%}
+.event-form input[type=checkbox]{width:auto;min-height:0;padding:0;margin:0}
+.brand-q .radio{white-space:nowrap}
+.event-form .brand-q{flex-direction:row;flex-wrap:wrap;gap:6px 22px}

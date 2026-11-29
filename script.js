@@ -21,6 +21,7 @@ if (form) form.addEventListener("submit", function(e){
     "מספר אורחים: " + d.get("guests"),
     "תאריך: " + d.get("date"),
     "מקום: " + d.get("place"),
+    d.getAll("brand").length ? "מיתוג: " + d.getAll("brand").join(", ") : null,
     "כשרות: " + d.get("kosher"),
     "קבלה: " + d.get("delivery")
   ].filter(Boolean);
