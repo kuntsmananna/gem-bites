@@ -11,7 +11,7 @@
     ls.forEach(function (l) {
       var r = document.createElement("div"); r.className = "co-line";
       var im = document.createElement("img"); im.src = "/" + l.p.image; im.alt = ""; im.width = 48; im.height = 48;
-      var t = document.createElement("span"); t.textContent = l.p.name + " × " + l.qty;
+      var t = document.createElement("span"); var nb = document.createElement("bdi"); nb.textContent = l.p.name; var q = document.createElement("bdi"); q.dir = "ltr"; q.textContent = "\u00d7" + l.qty; t.appendChild(nb); t.appendChild(document.createTextNode(" ")); t.appendChild(q);
       var p = document.createElement("strong"); p.textContent = "₪" + l.p.price * l.qty;
       r.appendChild(im); r.appendChild(t); r.appendChild(p); box.appendChild(r);
     });
@@ -36,6 +36,10 @@
     document.getElementById("co-total").textContent = "₪" + total + (m === "מחוץ" ? " + משלוח" : "");
     pay.textContent = m === "מחוץ" ? "לתיאום בוואטסאפ ←" : "לתשלום ←";
   }
+  function upsellBox() {
+    var box = document.getElementById("co-upsell"); if (!box) return;
+    box.textContent = ""; var b = GemsCart.upsells(); if (b) box.appendChild(b);
+  }
   function couponBox() {
     var box = document.getElementById("co-coupon"); if (!box) return;
     box.textContent = "";
@@ -55,13 +59,14 @@
     f.addEventListener("submit", function (e) { e.preventDefault(); bt.disabled = true; GemsCart.applyCode(i.value, true).then(function (ok) { bt.disabled = false; if (!ok) m.textContent = "קוד הקופון לא תקין או שאינו תקף להזמנה זו"; }); });
     box.appendChild(f);
   }
-  GemsCart.onChange(function () { if (cfg) { lines(); refresh(); couponBox(); } });
+  GemsCart.onChange(function () { if (cfg) { lines(); refresh(); couponBox(); upsellBox(); } });
   GemsCart.ready.then(function (d) {
     cfg = d;
     var min = addBusinessDays(new Date(), d.minBusinessDays);
     form.date.min = iso(min);
-    document.getElementById("date-hint").textContent = d.minBusinessDays + " ימי עסקים מראש. התאריך המוקדם ביותר: " + min.toLocaleDateString("he-IL") + ".";
-    lines(); refresh(); couponBox();
+    var dh = document.getElementById("date-hint"); dh.textContent = d.minBusinessDays + " ימי עסקים מראש. התאריך המוקדם ביותר: ";
+    var db = document.createElement("bdi"); db.dir = "ltr"; db.textContent = min.toLocaleDateString("he-IL"); dh.appendChild(db); dh.appendChild(document.createTextNode("."));
+    lines(); refresh(); couponBox(); upsellBox();
   });
   form.addEventListener("change", function (e) { if (e.target.name === "delivery") refresh(); });
   function whatsapp(d) {

@@ -118,7 +118,7 @@
   ready = fetch("/products.json").then(function (r) { return r.json(); }).then(function (d) {
     d.products.forEach(function (p) { catalog[p.id] = p; }); return d;
   });
-  window.GemsCart = { ready: ready, lines: lines, subtotal: subtotal, discount: discount, couponCode: function () { return coupon ? coupon.code : ""; }, applyCode: applyCode, removeCoupon: removeCoupon, onChange: function (fn) { listeners.push(fn); }, clear: function () { coupon = null; save(""); write({}); }, read: read };
+  window.GemsCart = { upsells: function () { var o = upsellOffers(lines()); return o.length ? upsellBlock(o) : null; }, ready: ready, lines: lines, subtotal: subtotal, discount: discount, couponCode: function () { return coupon ? coupon.code : ""; }, applyCode: applyCode, removeCoupon: removeCoupon, onChange: function (fn) { listeners.push(fn); }, clear: function () { coupon = null; save(""); write({}); }, read: read };
   document.addEventListener("DOMContentLoaded", function () {
     build();
     var live = el("div", "sr-only"); live.setAttribute("aria-live", "polite"); document.body.appendChild(live);
