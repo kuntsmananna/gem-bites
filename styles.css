@@ -606,3 +606,6 @@ footer a:has(.ig-ico){display:inline-flex;align-items:center;gap:6px;vertical-al
   body:has(.hero2) footer .links{text-align:center}
   body:has(.hero2) footer{align-items:center}
 }
+
+/* inner pages: no title strip under the top bar; the first block starts right under its line */
+.contact-strip + main{border-top:0}
