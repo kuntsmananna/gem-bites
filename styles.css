@@ -528,3 +528,6 @@ footer a{color:#fff}
 #city-dialog p{margin:0 0 10px}
 .dlg-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .dlg-actions .btn-dark,.dlg-actions .btn-outline{margin:0}
+
+footer a:has(.ig-ico){display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.ig-ico{flex:none}
