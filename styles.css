@@ -282,3 +282,12 @@ footer p{margin:4px 0}
 .products{padding-top:0}
 .products-head{align-items:center;padding-block:56px}
 @media (max-width:900px){.products{padding-top:0}.products-head{padding-block:36px}}
+
+/* product name and price on one line, same size and weight */
+.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:14px 14px 14px}
+.card h3{margin:0;font-size:16px;font-weight:400;text-align:start}
+.card .price{margin:0;font-size:16px;font-weight:400;white-space:nowrap}
+.card .price .now{font-weight:400}
+.card .was{font-size:16px}
+.card-hh .card-head{padding-bottom:4px}
+.card-hh .card-note{margin:0 14px 14px;text-align:start}
