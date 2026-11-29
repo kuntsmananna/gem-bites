@@ -553,3 +553,6 @@ footer a:has(.ig-ico){display:inline-flex;align-items:center;gap:6px;vertical-al
 .pp-title h1{margin:0}
 .pp-title .pp-price{margin:0;font-size:28px;font-weight:700;line-height:1.3;white-space:nowrap}
 .pp-title .pp-price .was{font-size:16px;font-weight:400}
+
+/* phones: one column so every field shares the same edges */
+@media (max-width:640px){.event-form{grid-template-columns:1fr}.event-form label:has([name=email]),.event-form .phone-field{grid-column:auto}}
