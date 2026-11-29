@@ -14,7 +14,7 @@
 </head>
 <body>
 <div class="contact-strip">
-  <nav class="contact-nav"><a class="nav-logo" href="/" aria-label="GEMS – דף הבית"><img src="/images/gems-logo.svg" alt="GEMS" width="68" height="56"></a><a href="/#products">מארזים</a><a href="/#events">אירועים</a><a href="/about">אודות</a><a href="/faq">שאלות</a>
+  <nav class="contact-nav"><a class="nav-logo" href="/" aria-label="GEMS – דף הבית"><img src="/images/gems-logo.svg" alt="GEMS" width="68" height="56"></a><a href="/#products">מארזים</a><a href="/#events">אירועים</a><a href="/about">אודות</a><a href="/faq">שאלות נפוצות</a>
     <button class="cart-btn" type="button" data-cart-open aria-label="פתיחת העגלה"><svg class="cart-cubes" width="36" height="30" viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="translate(11 20)"><g class="cube c1"><path class="hex" d="M0-6L5.2-3V3L0 6L-5.2 3V-3Z"/><path d="M-5.2-3L0 0L5.2-3M0 0V6"/></g></g><g transform="translate(18 9) rotate(15)"><g class="cube c2"><path class="hex" d="M0-6L5.2-3V3L0 6L-5.2 3V-3Z"/><path d="M-5.2-3L0 0L5.2-3M0 0V6"/></g></g><g transform="translate(26 21) rotate(-15)"><g class="cube c3"><path class="hex" d="M0-6L5.2-3V3L0 6L-5.2 3V-3Z"/><path d="M-5.2-3L0 0L5.2-3M0 0V6"/></g></g></svg><span>העגלה</span><span class="cart-count" hidden>0</span></button>
   </nav>
   <a class="contact-wa" href="https://wa.me/972503070778" aria-label="וואטסאפ של אביב">
@@ -135,12 +135,12 @@
     <label>כתובת אימייל<input name="email" type="email"></label>
     <div class="phone-field"><span class="phone-label" id="ph-ev">נייד*</span><div class="phone-row" role="group" aria-labelledby="ph-ev"><select name="phone_prefix" aria-label="קידומת" required><option value="">קידומת</option><option>050</option><option>051</option><option>052</option><option>053</option><option>054</option><option>055</option><option>058</option></select><input name="phone_num" type="tel" inputmode="numeric" pattern="[0-9]{7}" maxlength="7" autocomplete="tel-national" placeholder="1234567" aria-label="7 הספרות האחרונות" required></div></div>
     <label>מה האירוע*<select name="event" required><option value="">בחרו</option><option>יום הולדת</option><option>חתונה / אירוסין</option><option>אירוע חברה</option><option>מתנה</option><option>אחר</option></select></label>
-    <label>מספר אורחים*<input name="guests" type="number" min="1" required></label>
+    <label>מספר אורחים*<input name="guests" type="number" min="1" required aria-describedby="guests-hint"><span class="field-hint" id="guests-hint">לאירוע של פחות מ-100 אורחים אנחנו ממליצות להזמין מארזים.</span></label>
     <label>תאריך האירוע*<input name="date" type="date" required></label>
     <label>מקום האירוע*<input name="place" required></label>
     <fieldset><legend>צריכים כשרות*</legend><label class="radio"><input type="radio" name="kosher" value="כן" required> כן</label><label class="radio"><input type="radio" name="kosher" value="לא"> לא</label></fieldset>
     <fieldset><legend>Delivery method*</legend><label class="radio"><input type="radio" name="delivery" value="פיקאפ" required> פיקאפ</label><label class="radio"><input type="radio" name="delivery" value="משלוח"> משלוח</label></fieldset>
-    <button class="btn-dark" type="submit">שליחת הטופס בוואטסאפ</button>
+    <div class="form-actions"><button class="btn-dark" type="submit">שליחת הטופס בוואטסאפ</button><a class="faq-link" href="/faq">שאלות נפוצות</a></div>
     <p class="form-note" id="form-note" role="alert"></p>
   </form>
   </div>

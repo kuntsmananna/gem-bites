@@ -482,3 +482,10 @@ footer a{color:#fff}
 .phone-row{grid-template-columns:110px minmax(0,1fr)}
 .phone-row input::placeholder{opacity:.5}
 .event-form label:has([name=email]){grid-column:1/-1}
+
+
+/* guests hint, FAQ link beside the send button */
+.field-hint{font-size:13px;line-height:1.5;font-weight:400;opacity:.8}
+.form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.faq-link{font-size:16px;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.faq-link:hover{opacity:.7}
