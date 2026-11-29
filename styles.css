@@ -556,3 +556,23 @@ footer a:has(.ig-ico){display:inline-flex;align-items:center;gap:6px;vertical-al
 
 /* phones: one column so every field shares the same edges */
 @media (max-width:640px){.event-form{grid-template-columns:1fr}.event-form label:has([name=email]),.event-form .phone-field{grid-column:auto}}
+
+
+/* ==== phones: top bar = logo, cart, hamburger; WhatsApp line fixed to the bottom ==== */
+.burger{display:none}
+.mobile-menu{display:none}
+@media (max-width:640px){
+  :root{--bar-h:46px}
+  body{padding-bottom:var(--bar-h)}
+  .contact-strip{padding-block:6px}
+  .contact-nav{width:100%;gap:6px}
+  .contact-nav .cart-btn{margin-inline-start:auto}
+  .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:0;color:#111;cursor:pointer;padding:0}
+  .contact-wa{position:fixed;left:0;right:0;bottom:0;z-index:35;height:var(--bar-h);justify-content:center;gap:8px;background:var(--bg);border-top:1px solid #111;padding:0 var(--gutter);white-space:nowrap}
+  .contact-wa span{white-space:nowrap}
+  .mobile-menu{display:flex;flex-direction:column;position:fixed;top:var(--head-h,64px);left:0;right:0;z-index:29;background:var(--bg);border-bottom:1px solid #111}
+  .mobile-menu[hidden]{display:none}
+  .mobile-menu a{display:flex;align-items:center;min-height:52px;padding:0 var(--gutter);font-size:16px;text-decoration:none;border-top:1px solid #111}
+  .vid-float{bottom:calc(var(--bar-h) + 10px)}
+}
+@media (max-width:380px){.wa-pre{display:none}}

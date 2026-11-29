@@ -154,6 +154,23 @@
       });
     });
     document.querySelectorAll("[data-cart-open]").forEach(function (b) { b.addEventListener("click", open); });
+    // phone menu: hamburger + panel built from the existing nav links (single source of truth)
+    var nav = document.querySelector(".contact-nav");
+    if (nav) {
+      var NS = "http://www.w3.org/2000/svg";
+      var burger = el("button", "burger"); burger.type = "button"; burger.setAttribute("aria-label", "תפריט"); burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-controls", "mobile-menu");
+      var sv = document.createElementNS(NS, "svg"); sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("width", "26"); sv.setAttribute("height", "26"); sv.setAttribute("fill", "none"); sv.setAttribute("stroke", "currentColor"); sv.setAttribute("stroke-width", "1.2"); sv.setAttribute("stroke-linecap", "round"); sv.setAttribute("aria-hidden", "true");
+      var pa = document.createElementNS(NS, "path"); pa.setAttribute("d", "M4 8h16M4 16h16"); sv.appendChild(pa); burger.appendChild(sv);
+      nav.appendChild(burger);
+      var menu = el("nav", "mobile-menu"); menu.id = "mobile-menu"; menu.setAttribute("aria-label", "תפריט ראשי"); menu.hidden = true;
+      nav.querySelectorAll("a:not(.nav-logo)").forEach(function (a) { var l = el("a", null, a.textContent); l.href = a.getAttribute("href"); l.addEventListener("click", function () { setMenu(false); }); menu.appendChild(l); });
+      document.body.appendChild(menu);
+      function setMenu(on) { var st = document.querySelector(".contact-strip"); if (st) menu.style.top = st.getBoundingClientRect().bottom + "px"; menu.hidden = !on; burger.setAttribute("aria-expanded", on ? "true" : "false"); pa.setAttribute("d", on ? "M5 5l14 14M19 5L5 19" : "M4 8h16M4 16h16"); }
+      burger.addEventListener("click", function () { setMenu(menu.hidden); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+      document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target) && !burger.contains(e.target)) setMenu(false); });
+      window.addEventListener("resize", function () { if (window.innerWidth > 640) setMenu(false); });
+    }
     ready.then(function () { render(); var s = saved(); if (s) applyCode(s, true); });
   });
 })();
