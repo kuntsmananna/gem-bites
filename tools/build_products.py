@@ -27,8 +27,7 @@ for p in cat["products"]:
   <nav class="pp-crumbs" aria-label="נתיב"><a href="/">עמוד הבית</a><span aria-hidden="true">›</span><a href="/#products">מוצרים</a><span aria-hidden="true">›</span><span aria-current="page">{e(name)}</span></nav>
   <div class="pp-grid">
     <div class="pp-info">
-      <h1>{e(name)}</h1>
-      <p class="pp-price">{price}</p>
+      <div class="pp-title"><h1>{e(name)}</h1><p class="pp-price">{price}</p></div>
       <button class="buy" data-add="{pid}">הוספה לעגלה</button>
       <div class="pp-desc">{desc}</div>
       {inc}
