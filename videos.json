@@ -36,6 +36,26 @@
     {
       "src": "/videos/event-10.mp4",
       "poster": "/videos/event-10.webp"
+    },
+    {
+      "src": "/videos/event-11.mp4",
+      "poster": "/videos/event-11.webp"
+    },
+    {
+      "src": "/videos/event-12.mp4",
+      "poster": "/videos/event-12.webp"
+    },
+    {
+      "src": "/videos/event-13.mp4",
+      "poster": "/videos/event-13.webp"
+    },
+    {
+      "src": "/videos/event-14.mp4",
+      "poster": "/videos/event-14.webp"
+    },
+    {
+      "src": "/videos/event-15.mp4",
+      "poster": "/videos/event-15.webp"
     }
   ]
 }
