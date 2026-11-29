@@ -29,7 +29,13 @@
   }
   function removeCoupon() { coupon = null; couponMsg = ""; save(""); render(); }
   function count() { return lines().reduce(function (s, l) { return s + l.qty; }, 0); }
-  function setQty(id, q) { var c = read(); if (q <= 0) delete c[id]; else c[id] = Math.min(q, 50); write(c); }
+  function setQty(id, q) {
+    var c = read(), cap = (catalog[id] && catalog[id].maxQty) || 50;
+    if (q <= 0) delete c[id]; else c[id] = Math.min(q, cap);
+    var hasMain = Object.keys(c).some(function (k) { return c[k] > 0 && catalog[k] && !catalog[k].offer; });
+    if (!hasMain) Object.keys(c).forEach(function (k) { if (catalog[k] && catalog[k].offer) delete c[k]; });
+    write(c);
+  }
   function add(id, n) { var c = read(); setQty(id, (c[id] || 0) + (n || 1)); }
 
   var drawer, backdrop, body, foot;
@@ -58,13 +64,15 @@
       var row = el("div", "cart-row");
       var img = el("img"); img.src = "/" + l.p.image; img.alt = l.p.name; img.width = 72; img.height = 72; row.appendChild(img);
       var info = el("div", "cart-info");
-      var top = el("div", "cart-top"); top.appendChild(el("span", null, l.p.name)); top.appendChild(el("strong", null, "₪" + l.p.price * l.qty)); info.appendChild(top);
+      var top = el("div", "cart-top"); var nmw = el("span"); nmw.appendChild(el("bdi", null, l.p.name)); if (l.p.note) nmw.appendChild(el("small", "row-note", l.p.note)); top.appendChild(nmw);
+      var pw = el("strong"); if (l.p.was) { pw.appendChild(el("s", "price-was", "\u20aa" + l.p.was * l.qty)); pw.appendChild(document.createTextNode(" ")); } pw.appendChild(document.createTextNode("\u20aa" + l.p.price * l.qty)); top.appendChild(pw); info.appendChild(top);
       var ctl = el("div", "cart-ctl"), q = el("div", "qty");
       [["−", -1, "הפחתה"], [String(l.qty), 0], ["+", 1, "הוספה"]].forEach(function (s) {
         if (!s[1]) { q.appendChild(el("span", null, s[0])); return; }
         var b = el("button", null, s[0]); b.type = "button"; b.setAttribute("aria-label", s[2]);
         b.addEventListener("click", function () { setQty(l.id, l.qty + s[1]); }); q.appendChild(b);
       });
+      if (l.p.maxQty === 1) { q = el("div", "qty-fixed", "1"); }
       ctl.appendChild(q);
       var rm = el("button", "link", "הסרה"); rm.type = "button"; rm.addEventListener("click", function () { setQty(l.id, 0); }); ctl.appendChild(rm);
       info.appendChild(ctl); row.appendChild(info); body.appendChild(row);
@@ -84,9 +92,9 @@
   function upsellOffers(ls) {
     var ids = ls.map(function (l) { return l.id; });
     if (ids.indexOf("happy-hour") !== -1) return [];            // already includes a Mocktail box and a mirror
-    var boxes = ls.reduce(function (s, l) { return l.id === "tray-mirror" ? s : s + l.qty; }, 0);
+    var boxes = ls.reduce(function (s, l) { return l.id === "tray-mirror" || l.p.offer ? s : s + l.qty; }, 0);
     var out = [];
-    if (ids.indexOf("mocktail-12") === -1 && catalog["mocktail-12"]) out.push({ id: "mocktail-12", text: "בהריון, עם ילדים או מישהי שפחות מתאים לה אלכוהול? מארז מוקטייל ללא אלכוהול." });
+    if (ids.indexOf("mocktail-12") === -1 && ids.indexOf("mocktail-12-offer") === -1 && catalog["mocktail-12-offer"]) out.push({ id: "mocktail-12-offer", text: "בהריון, עם ילדים או מישהי שפחות מתאים לה אלכוהול? מארז מוקטייל ללא אלכוהול במחיר מיוחד." });
     if (boxes >= 2 && ids.indexOf("tray-mirror") === -1 && catalog["tray-mirror"]) out.push({ id: "tray-mirror", text: "מזמינות כמה מארזים? מגש מראה יעשה את ההגשה יפה יותר." });
     return out;
   }
@@ -95,7 +103,10 @@
     offers.forEach(function (o) {
       var p = catalog[o.id], row = el("div", "upsell-row");
       var img = el("img"); img.src = "/" + p.image; img.alt = ""; img.width = 56; img.height = 56;
-      var info = el("div", "upsell-info"); var nm = el("span", "upsell-name"); var nt = el("bdi", null, p.name); var pr = el("span", "upsell-price", "\u20aa" + p.price); nm.appendChild(nt); nm.appendChild(pr); info.appendChild(nm); info.appendChild(el("span", "upsell-text", o.text));
+      var info = el("div", "upsell-info"); var nm = el("span", "upsell-name"); var nt = el("bdi", null, p.name); var pr = el("span", "upsell-price");
+      if (p.was) { var ws = el("s", "price-was", "\u20aa" + p.was); ws.setAttribute("aria-label", "\u05de\u05d7\u05d9\u05e8 \u05de\u05e7\u05d5\u05e8\u05d9"); pr.appendChild(ws); pr.appendChild(document.createTextNode(" ")); pr.appendChild(el("strong", null, "\u20aa" + p.price)); } else pr.textContent = "\u20aa" + p.price;
+      nm.appendChild(nt); nm.appendChild(pr); info.appendChild(nm);
+      if (p.was) info.appendChild(el("span", "upsell-badge", "\u05de\u05d7\u05d9\u05e8 \u05de\u05d9\u05d5\u05d7\u05d3: \u20aa" + p.price + " \u05d1\u05de\u05e7\u05d5\u05dd \u20aa" + p.was)); info.appendChild(el("span", "upsell-text", o.text));
       var b = el("button", "upsell-add", "הוספה"); b.type = "button"; b.setAttribute("aria-label", "הוספת " + p.name + " לעגלה");
       b.addEventListener("click", function () { add(o.id, 1); });
       row.appendChild(img); row.appendChild(info); row.appendChild(b); wrap.appendChild(row);

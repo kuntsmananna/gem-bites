@@ -12,7 +12,7 @@
       var r = document.createElement("div"); r.className = "co-line";
       var im = document.createElement("img"); im.src = "/" + l.p.image; im.alt = ""; im.width = 48; im.height = 48;
       var t = document.createElement("span"); var nb = document.createElement("bdi"); nb.textContent = l.p.name; var q = document.createElement("bdi"); q.dir = "ltr"; q.textContent = "\u00d7" + l.qty; t.appendChild(nb); t.appendChild(document.createTextNode(" ")); t.appendChild(q);
-      var p = document.createElement("strong"); p.textContent = "₪" + l.p.price * l.qty;
+      var p = document.createElement("strong"); if (l.p.was) { var ws = document.createElement("s"); ws.className = "price-was"; ws.textContent = "\u20aa" + l.p.was * l.qty; p.appendChild(ws); p.appendChild(document.createTextNode(" ")); } p.appendChild(document.createTextNode("\u20aa" + l.p.price * l.qty)); if (l.p.note) { var nn = document.createElement("small"); nn.className = "row-note"; nn.textContent = l.p.note; t.appendChild(nn); }
       r.appendChild(im); r.appendChild(t); r.appendChild(p); box.appendChild(r);
     });
     if (!ls.length) { box.textContent = "העגלה ריקה."; pay.disabled = true; }

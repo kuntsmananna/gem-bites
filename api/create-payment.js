@@ -15,6 +15,8 @@ module.exports = async (req, res) => {
     .map((i) => ({ p: byId[i && i.id], qty: Math.floor(Number(i && i.qty)) }))
     .filter((l) => l.p && l.qty >= 1 && l.qty <= 50);
   if (!lines.length) return res.status(400).json({ error: "העגלה ריקה" });
+  // Offer items (special-price upsells): max one each, and only together with a regular product.
+  if (lines.some((l) => l.p.offer && l.qty > (l.p.maxQty || 1)) || !lines.some((l) => !l.p.offer)) return res.status(400).json({ error: "העגלה לא תקינה" });
 
   const first = clean(b.first, 60), last = clean(b.last, 60), phone = clean(b.phone, 30).replace(/\D/g, ""), email = clean(b.email, 120);
   if (!first || !last || !/^05[0-58]\d{7}$/.test(phone) || !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: "פרטים חסרים" });

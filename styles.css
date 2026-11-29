@@ -531,3 +531,12 @@ footer a{color:#fff}
 
 footer a:has(.ig-ico){display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .ig-ico{flex:none}
+
+/* special-price offers */
+.price-was{text-decoration:line-through;opacity:.6;font-weight:400}
+.row-note{display:block;font-size:13px;font-weight:700}
+.upsell-badge{font-size:13px;font-weight:700}
+.upsell-price strong{font-weight:700}
+.qty-fixed{display:flex;align-items:center;justify-content:center;border:1px solid #111;min-width:40px;height:40px}
+.upsell-name{flex-wrap:wrap;row-gap:0}
+.upsell-name bdi{white-space:nowrap}

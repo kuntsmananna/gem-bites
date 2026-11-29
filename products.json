@@ -71,6 +71,17 @@
       "name": "מגש מראה",
       "price": 60,
       "image": "images/17.webp"
+    },
+    {
+      "id": "mocktail-12-offer",
+      "name": "12 GEMS Mocktail Box",
+      "note": "מחיר מיוחד",
+      "summitName": "12 GEMS Mocktail Box – מחיר מיוחד",
+      "price": 75,
+      "was": 90,
+      "image": "images/07.webp",
+      "offer": true,
+      "maxQty": 1
     }
   ],
   "pickupPoints": [
