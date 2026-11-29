@@ -21,7 +21,7 @@
     return fetch("/api/coupon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code, items: items() }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j.valid) { coupon = { code: j.code, discount: j.discount }; couponMsg = ""; save(j.code); }
+        if (j.valid) { coupon = { code: j.code, discount: j.discount, freeShipping: !!j.freeShipping }; couponMsg = ""; save(j.code); }
         else { coupon = null; save(""); couponMsg = silent ? "" : j.error || "קוד הקופון לא תקין"; }
         render(); return !!j.valid;
       })
@@ -129,7 +129,7 @@
   ready = fetch("/products.json").then(function (r) { return r.json(); }).then(function (d) {
     d.products.forEach(function (p) { catalog[p.id] = p; }); return d;
   });
-  window.GemsCart = { upsells: function () { var o = upsellOffers(lines()); return o.length ? upsellBlock(o) : null; }, ready: ready, lines: lines, subtotal: subtotal, discount: discount, couponCode: function () { return coupon ? coupon.code : ""; }, applyCode: applyCode, removeCoupon: removeCoupon, onChange: function (fn) { listeners.push(fn); }, clear: function () { coupon = null; save(""); write({}); }, read: read };
+  window.GemsCart = { upsells: function () { var o = upsellOffers(lines()); return o.length ? upsellBlock(o) : null; }, ready: ready, lines: lines, subtotal: subtotal, discount: discount, couponCode: function () { return coupon ? coupon.code : ""; }, freeShipping: function () { return !!(coupon && coupon.freeShipping); }, applyCode: applyCode, removeCoupon: removeCoupon, onChange: function (fn) { listeners.push(fn); }, clear: function () { coupon = null; save(""); write({}); }, read: read };
   document.addEventListener("DOMContentLoaded", function () {
     build();
     var live = el("div", "sr-only"); live.setAttribute("aria-live", "polite"); document.body.appendChild(live);

@@ -35,13 +35,14 @@ module.exports = async (req, res) => {
   if (delivery === "משלוח" && !clean(b.street)) return res.status(400).json({ error: "חסרה כתובת" });
   if (delivery === "משלוח" && !/תלאביב|יפו|telaviv|jaffa|yafo/i.test(clean(b.city).replace(/[\s\-\u05be.,'"\u05f3\u05f4]/g, ""))) return res.status(400).json({ error: "משלוח לעיר אחרת מתואם בוואטסאפ" });
 
-  const shipping = delivery === "משלוח" ? catalog.shipping.telAviv : 0;
+  let shipping = delivery === "משלוח" ? catalog.shipping.telAviv : 0;
   const subtotal = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
   let discount = 0, couponCode = "";
   if (clean(b.coupon, 40)) {
     const r = coupons.apply(b.coupon, subtotal);
     if (!r.ok) return res.status(400).json({ error: r.error });
     discount = r.discount; couponCode = r.code;
+    if (r.freeShipping) shipping = 0;
   }
   const total = subtotal - discount + shipping;
   const { SUMIT_COMPANY_ID, SUMIT_API_KEY, SITE_URL } = process.env;

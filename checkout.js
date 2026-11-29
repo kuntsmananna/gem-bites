@@ -4,7 +4,7 @@
   function iso(d) { function z(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
   function addBusinessDays(from, n) { var x = new Date(from.getFullYear(), from.getMonth(), from.getDate()); while (n > 0) { x.setDate(x.getDate() + 1); var w = x.getDay(); if (w !== 5 && w !== 6) n--; } return x; }
   function mode() { return form.delivery.value; }
-  function shipCost() { return mode() === "משלוח" ? cfg.shipping.telAviv : 0; }
+  function shipCost() { return mode() === "משלוח" && !GemsCart.freeShipping() ? cfg.shipping.telAviv : 0; }
   function lines() {
     var box = document.getElementById("co-lines"); box.textContent = "";
     var ls = GemsCart.lines();
@@ -28,7 +28,7 @@
     city.readOnly = false;
     if (m === "משלוח" && !city.value.trim()) city.value = TA;
     if (m === "מחוץ" && city.value === TA) city.value = "";
-    document.getElementById("co-ship").textContent = m === "משלוח" ? "₪" + cfg.shipping.telAviv : m === "איסוף" ? "חינם" : "יתואם בוואטסאפ";
+    document.getElementById("co-ship").textContent = m === "משלוח" ? (GemsCart.freeShipping() ? "חינם" : "₪" + cfg.shipping.telAviv) : m === "איסוף" ? "חינם" : "יתואם בוואטסאפ";
     var disc = GemsCart.discount(), code = GemsCart.couponCode();
     document.getElementById("co-disc-row").hidden = !disc;
     document.getElementById("co-disc-label").textContent = "הנחה";

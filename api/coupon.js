@@ -12,5 +12,5 @@ module.exports = async (req, res) => {
   }, 0);
   if (!subtotal) return res.status(200).json({ valid: false, error: "העגלה ריקה" });
   const r = apply(b.code, subtotal);
-  return res.status(200).json(r.ok ? { valid: true, code: r.code, discount: r.discount, label: r.label } : { valid: false, error: r.error });
+  return res.status(200).json(r.ok ? { valid: true, code: r.code, discount: r.discount, freeShipping: !!r.freeShipping, label: r.label } : { valid: false, error: r.error });
 };
