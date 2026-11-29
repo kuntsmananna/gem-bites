@@ -392,7 +392,7 @@ footer a{color:#fff}
 .about{border-bottom:1px solid #111}
 .ab-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #111}
 .ab-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #111}
-.ab-faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #111}
+.ab-faq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #111}
 .ab-cell+.ab-cell{border-inline-start:1px solid #111}
 .ab-text{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:56px var(--gutter) 56px var(--gap);padding-inline-start:var(--gap);padding-inline-end:var(--gutter)}
 .ab-text h1{margin:0 0 6px;font-size:28px;font-weight:700;line-height:1.3}
@@ -424,3 +424,6 @@ footer a{color:#fff}
   .ab-faq{grid-template-columns:1fr}
   .ab-faq .ab-cell+.ab-cell{border-inline-start:0;border-top:1px solid #111}
 }
+
+@media (max-width:900px){.ab-faq{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-faq .ab-cell+.ab-cell{border-inline-start:1px solid #111;border-top:0}.ab-faq .ab-cell:nth-child(n+3){border-top:1px solid #111}.ab-faq .ab-cell:nth-child(odd){border-inline-start:0}}
+@media (max-width:640px){.ab-faq{grid-template-columns:1fr}.ab-faq .ab-cell+.ab-cell,.ab-faq .ab-cell:nth-child(n+3){border-inline-start:0;border-top:1px solid #111}}
