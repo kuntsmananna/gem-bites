@@ -609,3 +609,5 @@ footer a:has(.ig-ico){display:inline-flex;align-items:center;gap:6px;vertical-al
 
 /* inner pages: no title strip under the top bar; the first block starts right under its line */
 .contact-strip + main{border-top:0}
+
+.ab-photo img[src*="about-evolve-table"]{object-position:50% 88%}
