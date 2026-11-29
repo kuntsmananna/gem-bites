@@ -344,3 +344,8 @@ footer a{color:#fff}
 @keyframes logos-run{to{transform:translateX(-50%)}}
 @media (max-width:640px){.logos{--cell:46vw}}
 @media (prefers-reduced-motion:reduce){.logos-track{animation:none}.logos{overflow-x:auto}}
+
+/* smaller logos, no dividers between them */
+.logos{--cell:clamp(130px,13vw,220px)}
+.logo-cell{height:clamp(72px,7vw,100px);padding:16px 24px;border-right:0}
+@media (max-width:640px){.logos{--cell:34vw}.logo-cell{height:72px;padding:14px 16px}}
