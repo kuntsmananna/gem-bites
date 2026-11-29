@@ -576,3 +576,33 @@ footer a:has(.ig-ico){display:inline-flex;align-items:center;gap:6px;vertical-al
   .vid-float{bottom:calc(var(--bar-h) + 10px)}
 }
 @media (max-width:380px){.wa-pre{display:none}}
+
+/* phones, home page only: all text centred */
+@media (max-width:640px){
+  body:has(.hero2) .hero2-text,
+  body:has(.hero2) .intro-text p,
+  body:has(.hero2) .products-copy,
+  body:has(.hero2) .card-head,
+  body:has(.hero2) .card h3,
+  body:has(.hero2) .card .price,
+  body:has(.hero2) .card-note,
+  body:has(.hero2) .events-text,
+  body:has(.hero2) .events-text p,
+  body:has(.hero2) .field-hint,
+  body:has(.hero2) .event-form label,
+  body:has(.hero2) .event-form legend,
+  body:has(.hero2) .event-form fieldset,
+  body:has(.hero2) .form-note{text-align:center}
+  body:has(.hero2) .card-head{justify-content:center;flex-direction:column;align-items:center;gap:2px}
+  body:has(.hero2) .event-form fieldset{align-items:center}
+  body:has(.hero2) .brand-q,body:has(.hero2) .event-form fieldset .radio{justify-content:center}
+  body:has(.hero2) .intro-btns,body:has(.hero2) .form-actions{justify-content:center}
+  body:has(.hero2) .events-text .events-title svg{margin-inline:auto}
+}
+@media (max-width:640px){
+  body:has(.hero2) .phone-label,
+  body:has(.hero2) footer,
+  body:has(.hero2) .foot-info p,
+  body:has(.hero2) footer .links{text-align:center}
+  body:has(.hero2) footer{align-items:center}
+}
