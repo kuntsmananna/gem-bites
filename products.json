@@ -60,18 +60,6 @@
       "image": "images/12.gif"
     },
     {
-      "id": "gift-card",
-      "name": "GEMS Gift Card",
-      "price": 100,
-      "image": "images/14.webp"
-    },
-    {
-      "id": "tray-3tier",
-      "name": "מגש שקוף 3 קומות",
-      "price": 350,
-      "image": "images/15.webp"
-    },
-    {
       "id": "tray-mirror",
       "name": "מגש מראה מרובע",
       "price": 60,
@@ -87,5 +75,13 @@
   "pickupPoints": [
     "רפידים 8, תל אביב",
     "ניצנה 20, יפו"
-  ]
+  ],
+  "bundles": {
+    "happy-hour": [
+      "hot-30",
+      "fresh-30",
+      "mocktail-12",
+      "tray-mirror"
+    ]
+  }
 }
