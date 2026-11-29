@@ -14,7 +14,10 @@
     if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", "סרטונים מהאירועים של GEMS באינסטגרם"); }
     v.muted = true; v.defaultMuted = true; v.autoplay = true; v.playsInline = true; v.preload = "metadata"; v.setAttribute("aria-hidden", "true"); v.tabIndex = -1;
     v.loop = list.length === 1;
-    function load(n) { var it = list[n]; v.src = it.src; if (it.poster) v.poster = it.poster; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    var RATE = 1.25;
+    function fast() { v.defaultPlaybackRate = RATE; v.playbackRate = RATE; }
+    v.addEventListener("loadedmetadata", fast); v.addEventListener("play", fast);
+    function load(n) { var it = list[n]; v.src = it.src; fast(); if (it.poster) v.poster = it.poster; var p = v.play(); if (p && p.catch) p.catch(function () {}); fast(); }
     v.addEventListener("ended", function () { i = (i + 1) % list.length; load(i); });
     v.addEventListener("error", function () { if (list.length > 1) { i = (i + 1) % list.length; load(i); } else box.remove(); });
     x.type = "button"; x.className = "vid-x"; x.setAttribute("aria-label", "סגירת חלונית הסרטונים");
