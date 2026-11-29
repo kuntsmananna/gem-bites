@@ -291,3 +291,6 @@ footer p{margin:4px 0}
 .card .was{font-size:16px}
 .card-hh .card-head{padding-bottom:4px}
 .card-hh .card-note{margin:0 14px 14px;text-align:start}
+
+/* Happy Hour card: info area a shade darker than the other products */
+.card-hh{background:#eddcd5}
