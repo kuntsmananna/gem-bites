@@ -3,18 +3,18 @@ WA = "972503070778"
 SCR = "./"
 
 products = [
- ("30 GEMS Signature Box", 450, 360, "04.webp"),
- ("30 GEMS Fresh Box", 410, 328, "05.webp"),
- ("30 GEMS Hot Box", 410, 328, "06.webp"),
- ("12 GEMS Mocktail Box", 90, 72, "07.webp"),
- ("12 GEMS Mix Box", 180, 144, "08.webp"),
- ("12 GEMS Fresh Box", 150, 120, "09.webp"),
- ("12 GEMS Hot Box", 150, 120, "10.webp"),
- ("9 GEMS Mix Box", 135, 108, "11.webp"),
- ("9 GEMS מארז טעם אחד", 120, 96, "12.gif"),
+ ("30 GEMS Signature Box", 450, None, "04.webp"),
+ ("30 GEMS Fresh Box", 410, None, "05.webp"),
+ ("30 GEMS Hot Box", 410, None, "06.webp"),
+ ("12 GEMS Mocktail Box", 90, None, "07.webp"),
+ ("12 GEMS Mix Box", 180, None, "08.webp"),
+ ("12 GEMS Fresh Box", 150, None, "09.webp"),
+ ("12 GEMS Hot Box", 150, None, "10.webp"),
+ ("9 GEMS Mix Box", 135, None, "11.webp"),
+ ("9 GEMS מארז טעם אחד", 120, None, "12.gif"),
  ("GEMS Gift Card", 80, None, "14.webp"),
- ("מגש שקוף 3 קומות", 350, 280, "15.webp"),
- ("מגש מראה מרובע", 60, 48, "17.webp"),
+ ("מגש שקוף 3 קומות", 350, None, "15.webp"),
+ ("מגש מראה מרובע", 60, None, "17.webp"),
 ]
 def card(n, reg, sale, img):
     price = (f'<span class="was">₪{reg}</span> <span class="now">₪{sale}</span>' if sale else f'<span class="now">₪{reg}</span>')
