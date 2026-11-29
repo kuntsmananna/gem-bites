@@ -27,5 +27,8 @@
     var h = document.createElement("span"); h.className = "vid-handle"; h.textContent = "@gemsjellybites";
     x.addEventListener("click", function () { try { sessionStorage.setItem("gems_vid_closed", "1"); } catch (e) {} v.pause(); box.remove(); });
     a.appendChild(v); a.appendChild(h); box.appendChild(a); box.appendChild(x); document.body.appendChild(box); load(0);
+    var foot = document.querySelector("footer");
+    function place() { if (!foot) return; var over = Math.max(0, window.innerHeight - foot.getBoundingClientRect().top); box.style.bottom = (over + (window.innerWidth <= 640 ? 10 : 16)) + "px"; }
+    window.addEventListener("scroll", place, { passive: true }); window.addEventListener("resize", place); place();
   }).catch(function () {});
 })();
