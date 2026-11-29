@@ -446,3 +446,5 @@ footer a{color:#fff}
 
 .vid-float{width:144px}
 @media (max-width:640px){.vid-float{width:124px}}
+
+.ab-vid img{object-position:30% 50%}
