@@ -124,3 +124,7 @@ footer p{margin:4px 0}
   .co .two{grid-template-columns:1fr}
   .cart-btn span:nth-child(2){display:none}
 }
+
+.cart-total{font-size:19px;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.co select{font:inherit;padding:11px;border:1px solid #111;background:transparent;min-height:44px;border-radius:0}
+[hidden]{display:none!important}

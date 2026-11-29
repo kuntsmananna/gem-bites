@@ -17,14 +17,19 @@ module.exports = async (req, res) => {
 
   const first = clean(b.first, 60), last = clean(b.last, 60), phone = clean(b.phone, 30), email = clean(b.email, 120);
   if (!first || !last || !phone || !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: "פרטים חסרים" });
-  const delivery = b.delivery === "איסוף" ? "איסוף" : "משלוח";
+  // "מחוץ" (delivery outside Tel Aviv) is arranged on WhatsApp at a different price, never paid here.
+  if (b.delivery !== "משלוח" && b.delivery !== "איסוף") return res.status(400).json({ error: "משלוח מחוץ לתל אביב מתואם בוואטסאפ" });
+  const delivery = b.delivery;
+  const pickup = catalog.pickupPoints.includes(b.pickup) ? b.pickup : "";
+  if (delivery === "איסוף" && !pickup) return res.status(400).json({ error: "נא לבחור נקודת איסוף" });
   const date = clean(b.date, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ error: "תאריך לא תקין" });
   const min = new Date(); min.setHours(0, 0, 0, 0); min.setDate(min.getDate() + catalog.minDaysAhead);
   if (new Date(date) < min) return res.status(400).json({ error: `הזמנה מראש, לפחות ${catalog.minDaysAhead} ימים` });
-  if (delivery === "משלוח" && (!clean(b.street) || !clean(b.city))) return res.status(400).json({ error: "חסרה כתובת" });
+  if (delivery === "משלוח" && !clean(b.street)) return res.status(400).json({ error: "חסרה כתובת" });
 
-  const total = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
+  const shipping = delivery === "משלוח" ? catalog.shipping.telAviv : 0;
+  const total = lines.reduce((s, l) => s + l.p.price * l.qty, 0) + shipping;
   const { SUMIT_COMPANY_ID, SUMIT_API_KEY, SITE_URL } = process.env;
   if (!SUMIT_COMPANY_ID || !SUMIT_API_KEY) return res.status(200).json({ demo: true, total });
 
@@ -32,7 +37,7 @@ module.exports = async (req, res) => {
   const orderId = "GEMS-" + Date.now().toString(36).toUpperCase();
   const description = [
     `הזמנה ${orderId}`, `${delivery} בתאריך ${date}`,
-    delivery === "משלוח" ? `כתובת: ${clean(b.street)}, ${clean(b.city)}` : "איסוף: ניצנה 20, תל אביב",
+    delivery === "משלוח" ? `כתובת: ${clean(b.street)}, תל אביב-יפו` : `נקודת איסוף: ${pickup}`,
     clean(b.notes, 300) && `הערה: ${clean(b.notes, 300)}`,
   ].filter(Boolean).join(" | ");
 
@@ -40,8 +45,9 @@ module.exports = async (req, res) => {
   // confirm against https://app.sumit.co.il/developers/api/ with one real test payment.
   const payload = {
     Credentials: { CompanyID: Number(SUMIT_COMPANY_ID), APIKey: SUMIT_API_KEY },
-    Customer: { Name: `${first} ${last}`, Phone: phone, EmailAddress: email, Address: clean(b.street), City: clean(b.city), ExternalIdentifier: phone },
-    Items: lines.map((l) => ({ Item: { Name: l.p.name }, Quantity: l.qty, UnitPrice: l.p.price })),
+    Customer: { Name: `${first} ${last}`, Phone: phone, EmailAddress: email, Address: delivery === "משלוח" ? clean(b.street) : "", City: delivery === "משלוח" ? "תל אביב-יפו" : "", ExternalIdentifier: phone },
+    Items: lines.map((l) => ({ Item: { Name: l.p.name }, Quantity: l.qty, UnitPrice: l.p.price }))
+      .concat(shipping ? [{ Item: { Name: "משלוח בתל אביב" }, Quantity: 1, UnitPrice: shipping }] : []),
     VATIncluded: true,
     DocumentDescription: description,
     ExternalIdentifier: orderId,

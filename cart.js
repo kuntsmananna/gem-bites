@@ -50,7 +50,7 @@
       info.appendChild(ctl); row.appendChild(info); body.appendChild(row);
     });
     var sub = el("div", "cart-sum"); sub.appendChild(el("span", null, "סכום ביניים")); sub.appendChild(el("strong", null, "₪" + subtotal())); foot.appendChild(sub);
-    foot.appendChild(el("p", "cart-ship", "משלוח: מחושב בקופה"));
+    foot.appendChild(el("p", "cart-ship", "משלוח בתל אביב ₪60 · איסוף חינם. נבחר בקופה."));
     var go = el("a", "btn-dark cart-go", "מעבר לקופה ←"); go.href = "/checkout"; foot.appendChild(go);
   }
   function open() { drawer.classList.add("open"); backdrop.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); }

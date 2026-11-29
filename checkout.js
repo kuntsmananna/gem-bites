@@ -1,7 +1,9 @@
 (function () {
   var form = document.getElementById("co-form"), note = document.getElementById("co-note"), pay = document.getElementById("co-pay");
-  var cfg;
+  var WA = "972503070778", cfg, TA = "תל אביב-יפו";
   function iso(d) { return d.toISOString().slice(0, 10); }
+  function mode() { return form.delivery.value; }
+  function shipCost() { return mode() === "משלוח" ? cfg.shipping.telAviv : 0; }
   function lines() {
     var box = document.getElementById("co-lines"); box.textContent = "";
     var ls = GemsCart.lines();
@@ -15,28 +17,45 @@
     if (!ls.length) { box.textContent = "העגלה ריקה."; pay.disabled = true; }
     document.getElementById("co-sub").textContent = "₪" + GemsCart.subtotal();
   }
-  function toggleAddr() {
-    var ship = form.delivery.value === "משלוח";
-    document.getElementById("addr").hidden = !ship;
-    form.street.required = form.city.required = ship;
-    document.getElementById("co-ship").textContent = ship ? "יתואם בוואטסאפ" : "ללא עלות (איסוף)";
+  function refresh() {
+    var m = mode(), addr = document.getElementById("addr"), city = form.city;
+    document.getElementById("pickup-wrap").hidden = m !== "איסוף";
+    document.getElementById("elsewhere-hint").hidden = m !== "מחוץ";
+    addr.hidden = m === "איסוף";
+    form.street.required = city.required = m !== "איסוף";
+    if (m === "משלוח") { city.value = TA; city.readOnly = true; }
+    else { city.readOnly = false; if (m === "מחוץ" && city.value === TA) city.value = ""; }
+    document.getElementById("co-ship").textContent = m === "משלוח" ? "₪" + cfg.shipping.telAviv : m === "איסוף" ? "חינם" : "יתואם בוואטסאפ";
+    var total = GemsCart.subtotal() + shipCost();
+    document.getElementById("co-total").textContent = "₪" + total + (m === "מחוץ" ? " + משלוח" : "");
+    pay.textContent = m === "מחוץ" ? "לתיאום בוואטסאפ ←" : "לתשלום ←";
   }
   GemsCart.ready.then(function (d) {
     cfg = d;
     var min = new Date(); min.setDate(min.getDate() + d.minDaysAhead);
     form.date.min = iso(min);
     document.getElementById("date-hint").textContent = "התאריך המוקדם ביותר: " + min.toLocaleDateString("he-IL") + " (" + d.minDaysAhead + " ימים מראש).";
-    lines(); toggleAddr();
+    lines(); refresh();
   });
-  form.addEventListener("change", function (e) { if (e.target.name === "delivery") toggleAddr(); });
+  form.addEventListener("change", function (e) { if (e.target.name === "delivery") refresh(); });
+  function whatsapp(d) {
+    var rows = GemsCart.lines().map(function (l) { return "• " + l.p.name + " × " + l.qty + " (₪" + l.p.price * l.qty + ")"; });
+    var msg = ["היי GEMS, אשמח להזמין עם משלוח מחוץ לתל אביב:"].concat(rows, [
+      "סכום מארזים: ₪" + GemsCart.subtotal(),
+      "שם: " + d.get("first") + " " + d.get("last"), "נייד: " + d.get("phone"),
+      "כתובת: " + d.get("street") + ", " + d.get("city"), "תאריך: " + d.get("date"),
+      d.get("notes") ? "הערה: " + d.get("notes") : ""]).filter(Boolean).join("\n");
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault(); note.textContent = "";
     if (!GemsCart.lines().length) { note.textContent = "העגלה ריקה."; return; }
     if (!form.checkValidity()) { note.textContent = "נא למלא את כל שדות החובה ולאשר את התנאים."; form.reportValidity(); return; }
-    pay.disabled = true; pay.textContent = "מעבירים לתשלום…";
     var d = new FormData(form);
+    if (mode() === "מחוץ") { whatsapp(d); return; }
+    pay.disabled = true; pay.textContent = "מעבירים לתשלום…";
     var body = { items: GemsCart.lines().map(function (l) { return { id: l.id, qty: l.qty }; }) };
-    ["first", "last", "phone", "email", "delivery", "street", "city", "date", "notes"].forEach(function (k) { body[k] = d.get(k) || ""; });
+    ["first", "last", "phone", "email", "delivery", "pickup", "street", "city", "date", "notes"].forEach(function (k) { body[k] = d.get(k) || ""; });
     fetch("/api/create-payment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
@@ -46,7 +65,7 @@
       })
       .catch(function (err) {
         note.textContent = "לא הצלחנו להעביר לתשלום: " + err.message + ". אפשר גם להזמין בוואטסאפ 050-3070778.";
-        pay.disabled = false; pay.textContent = "לתשלום ←";
+        pay.disabled = false; refresh();
       });
   });
 })();
