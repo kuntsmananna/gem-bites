@@ -31,6 +31,7 @@ module.exports = async (req, res) => {
   for (let n = catalog.minBusinessDays; n > 0;) { min.setUTCDate(min.getUTCDate() + 1); const wd = min.getUTCDay(); if (wd !== 5 && wd !== 6) n--; }
   if (new Date(date + "T00:00:00Z") < min) return res.status(400).json({ error: `הזמנה מראש, לפחות ${catalog.minBusinessDays} ימי עסקים` });
   if (delivery === "משלוח" && !clean(b.street)) return res.status(400).json({ error: "חסרה כתובת" });
+  if (delivery === "משלוח" && !/תלאביב|יפו|telaviv|jaffa|yafo/i.test(clean(b.city).replace(/[\s\-\u05be.,'"\u05f3\u05f4]/g, ""))) return res.status(400).json({ error: "משלוח לעיר אחרת מתואם בוואטסאפ" });
 
   const shipping = delivery === "משלוח" ? catalog.shipping.telAviv : 0;
   const subtotal = lines.reduce((s, l) => s + l.p.price * l.qty, 0);

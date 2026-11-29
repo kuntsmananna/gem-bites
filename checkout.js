@@ -25,8 +25,9 @@
     document.getElementById("delivery-warning").hidden = m === "איסוף";
     addr.hidden = m === "איסוף";
     form.street.required = city.required = m !== "איסוף";
-    if (m === "משלוח") { city.value = TA; city.readOnly = true; }
-    else { city.readOnly = false; if (m === "מחוץ" && city.value === TA) city.value = ""; }
+    city.readOnly = false;
+    if (m === "משלוח" && !city.value.trim()) city.value = TA;
+    if (m === "מחוץ" && city.value === TA) city.value = "";
     document.getElementById("co-ship").textContent = m === "משלוח" ? "₪" + cfg.shipping.telAviv : m === "איסוף" ? "חינם" : "יתואם בוואטסאפ";
     var disc = GemsCart.discount(), code = GemsCart.couponCode();
     document.getElementById("co-disc-row").hidden = !disc;
@@ -68,6 +69,25 @@
     var db = document.createElement("bdi"); db.dir = "ltr"; db.textContent = min.toLocaleDateString("he-IL"); dh.appendChild(db); dh.appendChild(document.createTextNode("."));
     lines(); refresh(); couponBox(); upsellBox();
   });
+  function isTA(v) { var s = String(v || "").toLowerCase().replace(/[\s\-\u05be.,'"\u05f3\u05f4]/g, ""); return /תלאביב|יפו|telaviv|jaffa|yafo/.test(s); }
+  var dlg = document.getElementById("city-dialog");
+  function cityDialog() {
+    if (!dlg) return;
+    var lines = GemsCart.lines().map(function (l) { return "\u2022 " + l.p.name + " \u00d7 " + l.qty; });
+    var msg = ["\u05d4\u05d9\u05d9 GEMS, \u05d0\u05e9\u05de\u05d7 \u05dc\u05ea\u05d0\u05dd \u05de\u05e9\u05dc\u05d5\u05d7 \u05dc" + form.city.value.trim() + ":"].concat(lines).join("\n");
+    document.getElementById("cd-wa").href = "https://wa.me/972503070778?text=" + encodeURIComponent(msg);
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+  }
+  function closeDialog() { if (!dlg) return; if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  if (dlg) { document.getElementById("cd-close").addEventListener("click", function () { closeDialog(); form.city.focus(); }); dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDialog(); }); }
+  function pick(v) { var r = form.querySelector('[name=delivery][value="' + v + '"]'); if (r) r.checked = true; refresh(); }
+  form.city.addEventListener("change", function () {
+    var m = mode(), v = form.city.value.trim();
+    if (m === "איסוף" || !v) return;
+    if (isTA(v)) { if (m === "מחוץ") pick("משלוח"); return; }
+    if (m === "משלוח") pick("מחוץ");
+    cityDialog();
+  });
   form.addEventListener("change", function (e) { if (e.target.name === "delivery") refresh(); });
   function whatsapp(d) {
     var rows = GemsCart.lines().map(function (l) { return "• " + l.p.name + " × " + l.qty + " (₪" + l.p.price * l.qty + ")"; });
@@ -83,6 +103,7 @@
     if (!GemsCart.lines().length) { note.textContent = "העגלה ריקה."; return; }
     if (!form.checkValidity()) { note.textContent = "נא למלא את כל שדות החובה ולאשר את התנאים."; form.reportValidity(); return; }
     var d = new FormData(form);
+    if (mode() === "משלוח" && !isTA(form.city.value)) { pick("מחוץ"); cityDialog(); return; }
     if (mode() === "מחוץ") { whatsapp(d); return; }
     pay.disabled = true; pay.textContent = "מעבירים לתשלום…";
     var body = { items: GemsCart.lines().map(function (l) { return { id: l.id, qty: l.qty }; }) };
