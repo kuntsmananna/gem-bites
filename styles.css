@@ -176,7 +176,7 @@ button,input,select,textarea,summary{font-family:inherit}
 .hero{min-height:0;display:block;height:clamp(360px,52vw,680px)}
 @media (max-width:820px){
   .contact-strip{padding:8px 14px}
-  .contact-nav a{display:none}
+  .contact-nav a:not(.nav-logo){display:none}
   .contact-wa span{font-size:13px}
   .brand{padding:14px 14px 0}
   .brand-mini{padding:12px 14px}
@@ -212,3 +212,10 @@ button,input,select,textarea,summary{font-family:inherit}
 .hero2-img{align-items:flex-start;padding:8px 24px 32px}
 .hero2-img img{height:auto;max-height:none}
 @media (max-width:820px){.hero2-text{padding-top:20px;padding-bottom:28px}.hero2-img{padding:8px 8px 24px}}
+
+.nav-logo{display:flex;align-items:center;margin-inline-end:10px}
+.nav-logo img{height:36px;width:auto}
+
+.contact-nav{flex-shrink:0}
+.nav-logo{flex:none}
+.nav-logo img{min-width:43px;flex:none}
