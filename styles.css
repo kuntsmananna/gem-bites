@@ -464,3 +464,8 @@ footer a{color:#fff}
 .has-items .c2{animation-delay:.3s}
 .has-items .c3{animation-delay:.6s}
 @media (prefers-reduced-motion:reduce){.has-items .cube{animation:none}}
+
+/* cart button without underline; WhatsApp text without underline */
+.cart-btn{border-bottom:0;padding-block:8px}
+.cart-btn:hover{opacity:.7}
+.contact-wa span{text-decoration:none}
