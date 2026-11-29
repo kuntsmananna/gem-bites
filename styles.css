@@ -228,3 +228,8 @@ button,input,select,textarea,summary{font-family:inherit}
 }
 
 .hero2{border-bottom:1px solid #111}
+
+/* product cards share the site background; photos are tinted slightly to match it */
+.card{background:var(--bg)}
+.card-img{position:relative}
+.card-img::after{content:"";position:absolute;inset:0;background:#f9f9f6;mix-blend-mode:multiply;pointer-events:none}
