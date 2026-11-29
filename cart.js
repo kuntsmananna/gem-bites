@@ -95,7 +95,7 @@
     var boxes = ls.reduce(function (s, l) { return l.id === "tray-mirror" || l.p.offer ? s : s + l.qty; }, 0);
     var out = [];
     if (ids.indexOf("mocktail-12") === -1 && ids.indexOf("mocktail-12-offer") === -1 && catalog["mocktail-12-offer"]) out.push({ id: "mocktail-12-offer", text: "בהריון, עם ילדים או מישהי שפחות מתאים לה אלכוהול? מארז מוקטייל ללא אלכוהול במחיר מיוחד." });
-    if (boxes >= 2 && ids.indexOf("tray-mirror") === -1 && catalog["tray-mirror"]) out.push({ id: "tray-mirror", text: "מזמינות כמה מארזים? מגש מראה יעשה את ההגשה יפה יותר." });
+    if (boxes >= 2 && ids.indexOf("tray-mirror") === -1 && catalog["tray-mirror"]) out.push({ id: "tray-mirror", text: "מזמינות כמה מארזים? מגש מראה יעשה את ההגשה הכי בסטייל." });
     return out;
   }
   function upsellBlock(offers) {
