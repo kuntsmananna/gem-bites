@@ -14,7 +14,7 @@
 </head>
 <body>
 <div class="contact-strip">
-  <nav class="contact-nav"><a class="nav-logo" href="/" aria-label="GEMS – דף הבית"><img src="/images/gems-logo.svg" alt="GEMS" width="68" height="56"></a><a href="/#products">מארזים</a><a href="/#events">אירועים</a><a href="/#faq">שאלות</a>
+  <nav class="contact-nav"><a class="nav-logo" href="/" aria-label="GEMS – דף הבית"><img src="/images/gems-logo.svg" alt="GEMS" width="68" height="56"></a><a href="/#products">מארזים</a><a href="/#events">אירועים</a><a href="/faq">שאלות</a>
     <button class="cart-btn" type="button" data-cart-open aria-label="פתיחת העגלה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>העגלה</span><span class="cart-count" hidden>0</span></button>
   </nav>
   <a class="contact-wa" href="https://wa.me/972503070778" aria-label="וואטסאפ של אביב">
@@ -23,7 +23,7 @@
   </a>
 </div>
 <div class="brand-strip"><a class="brand" href="/" aria-label="EAT YOUR DRINK!">
-  <svg viewBox="0 0 480 54" role="img" aria-hidden="true" direction="ltr">
+  <svg viewBox="3.6 0 469.9 54" role="img" aria-hidden="true" direction="ltr">
     <text x="0" y="45" font-size="48" font-weight="200" textLength="480" lengthAdjust="spacingAndGlyphs">EAT YOUR DRINK!</text>
   </svg>
 </a></div>
@@ -47,7 +47,7 @@
 <section id="products" class="products">
   <div class="products-head grid12">
     <p class="products-copy">אתן בוחרות את המאץ׳, אנחנו מביאות אותו עד הדלת — בתל אביב והסביבה.<br>להזמנת מארזים מהחנות, מזמינות 5 ימי עסקים מראש.<br>אנחנו עושות גם מתנות ומארזי חג לעובדים וללקוחות. בקיצור, דברו איתנו — נתאים לכן משהו בול.</p>
-    <h2 class="products-title" aria-label="FIND YOUR MATCH"><svg viewBox="0 0 500 54" aria-hidden="true" direction="ltr"><text x="0" y="45" font-size="48" font-weight="200" textLength="500" lengthAdjust="spacingAndGlyphs">FIND YOUR MATCH</text></svg></h2>
+    <h2 class="products-title" aria-label="FIND YOUR MATCH"><svg viewBox="4.17 0 492.08 54" aria-hidden="true" direction="ltr"><text x="0" y="45" font-size="48" font-weight="200" textLength="500" lengthAdjust="spacingAndGlyphs">FIND YOUR MATCH</text></svg></h2>
   </div>
 <section class="strip" aria-label="מארזי 30">
   <div class="grid">
@@ -118,21 +118,15 @@
 </article>
   </div>
 </section>
-<section class="strip strip-test" aria-label="בדיקה (זמני)">
-  <div class="grid">
-<article class="card">
-  <div class="card-img"><img src="images/18.webp" alt="בדיקה" loading="lazy" width="600" height="600"></div>
-  <div class="card-head"><h3>בדיקה</h3><p class="price"><span class="now">₪1</span></p></div>
-  <button class="buy" data-add="test-1">הוספה לעגלה</button>
-</article>
-<div class="card card-empty" aria-hidden="true"></div>
-<div class="card card-empty" aria-hidden="true"></div>
-<div class="card card-empty" aria-hidden="true"></div>
-  </div>
-</section>
 </section>
 
-<section id="events" class="events grid12">
+<section id="events" class="events-strip">
+  <div class="events-text">
+    <h2 class="display">EVENTS &amp;<br>PARTIES</h2>
+    <p>מתכננות אירוע?</p>
+    <p>ספרו לנו מה חוגגות, כמה אורחים, מתי ואיפה — ואנחנו נרכיב לכן הצעת מחיר מותאמת, עם המארזים והכמויות שהכי מתאימים לאירוע. בלי כאב ראש, עם הרבה צבע, ובאיסוף או במשלוח בתל אביב והסביבה.</p>
+    <p>לעוד פרטים על האירועים שלנו, אנא פנו לאביב <a href="https://wa.me/972503070778">בוואטסאפ</a> 050.3070778</p>
+  </div>
   <form id="event-form" class="event-form" novalidate>
     <label>שם פרטי*<input name="first" required></label>
     <label>שם משפחה*<input name="last" required></label>
@@ -147,22 +141,8 @@
     <button class="btn-dark" type="submit">שליחת הטופס בוואטסאפ</button>
     <p class="form-note" id="form-note" role="alert"></p>
   </form>
-  <div class="events-text">
-    <h2 class="display">EVENTS &amp;<br>PARTIES</h2>
-    <p>מתכננות אירוע?</p>
-    <p>ספרו לנו מה חוגגות, כמה אורחים, מתי ואיפה — ואנחנו נרכיב לכן הצעת מחיר מותאמת, עם המארזים והכמויות שהכי מתאימים לאירוע. בלי כאב ראש, עם הרבה צבע, ובאיסוף או במשלוח בתל אביב והסביבה.</p>
-    <p>לעוד פרטים על האירועים שלנו, אנא פנו לאביב <a href="https://wa.me/972503070778">בוואטסאפ</a> 050.3070778</p>
-  </div>
 </section>
 
-<section id="faq" class="faq">
-  <h2 class="display center">שאלות וגם תשובות</h2>
-  <details><summary>איך מזמינים?</summary><p>לוחצים על "אני רוצה את זה" על המארז שבחרתם, ותועברו לוואטסאפ עם הודעה מוכנה. אנחנו מאשרות את ההזמנה ואת מועד האספקה.</p></details>
-  <details><summary>כמה זמן מראש צריך להזמין?</summary><p>מארזים מהחנות – 5 ימי עסקים מראש. אירועים והזמנות גדולות – דברו איתנו ונתאים את הלו״ז.</p></details>
-  <details><summary>איפה אתן מוסרות?</summary><p>משלוחים בתל אביב והסביבה, או איסוף עצמי בתיאום מראש.</p></details>
-  <details><summary>האם יש בקוביות אלכוהול?</summary><p>כן. הג׳לי מכיל אלכוהול אמיתי ומיועד לבני 18 ומעלה. יש גם מארז Mocktail ללא אלכוהול.</p></details>
-  <details><summary>איפה אפשר לקרוא את כל התנאים?</summary><p>בעמוד <a href="/terms.html">תנאי השימוש</a> ובעמוד <a href="/privacy.html">מדיניות הפרטיות</a>.</p></details>
-</section>
 
 <section class="gallery">
 <img src="images/18.webp" alt="GEMS Cocktail Bites" loading="lazy">

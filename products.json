@@ -59,12 +59,6 @@
       "image": "images/12.gif"
     },
     {
-      "id": "test-1",
-      "name": "בדיקה",
-      "price": 1,
-      "image": "images/18.webp"
-    },
-    {
       "id": "happy-hour",
       "name": "Happy Hour",
       "summitName": "Happy Hour – מארז Hot, מארז Fresh, מארז Mocktail קטן ומראה גדולה",
