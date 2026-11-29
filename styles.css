@@ -226,3 +226,5 @@ button,input,select,textarea,summary{font-family:inherit}
   .hero2{align-items:stretch}
   .hero2-text{justify-content:flex-end;padding-bottom:56px}
 }
+
+.hero2{border-bottom:1px solid #111}
