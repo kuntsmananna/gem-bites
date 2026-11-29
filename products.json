@@ -65,6 +65,12 @@
       "price": 910,
       "was": 950,
       "image": "images/happy-hour.webp"
+    },
+    {
+      "id": "tray-mirror",
+      "name": "מגש מראה",
+      "price": 60,
+      "image": "images/17.webp"
     }
   ],
   "pickupPoints": [

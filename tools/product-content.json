@@ -309,5 +309,14 @@
    ]
   ],
   "wixImages": []
+ },
+ "tray-mirror": {
+  "desc": [
+   "מגש מראה מרובע קל משקל בגודל של כ-30 ס״מ."
+  ],
+  "includesTitle": "",
+  "includes": [],
+  "notes": [],
+  "wixImages": []
  }
 }

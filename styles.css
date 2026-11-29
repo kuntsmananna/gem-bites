@@ -493,3 +493,9 @@ footer a{color:#fff}
 /* events title: one line, Helvetica Neue Thin, fitted to the column */
 .events-title{margin:0 0 20px;font-weight:400;line-height:0}
 .events-title svg{display:block;width:100%;height:auto;fill:currentColor;font-family:var(--font);direction:ltr}
+
+/* branding is now a single cell with a square photo, so the 9 row holds four equal cards */
+.card-feature{grid-column:span 1}
+.card-feature .card-img{aspect-ratio:1}
+.card-feature .card-note{font-size:13px}
+@media (max-width:900px){.card-feature{grid-column:span 1}.strip-9 .card:last-child:nth-child(odd){grid-column:1/-1}}
