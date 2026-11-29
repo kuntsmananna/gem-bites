@@ -208,29 +208,11 @@ footer p{margin:4px 0}
 
 .products{padding-bottom:0}
 .strip .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.strip-label{margin:0;padding:14px var(--gutter);font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid #111;border-bottom:1px solid #111}
 .strip .card{border-bottom:1px solid #111}
 .strip .card:nth-child(n+2){border-inline-start:1px solid #111}
 .card-empty{min-height:0}
 
-.feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #111}
-.feature-text{order:-1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:var(--gap) var(--gap) var(--gap) var(--gutter);padding-block:48px}
-.feature-text{padding-inline-start:var(--gutter);padding-inline-end:var(--gap)}
-.feature-kicker{font-size:13px;letter-spacing:.14em}
-.feature-text h2{margin:0;font-size:28px;font-weight:700;line-height:1.3}
-.feature-text p{margin:0;max-width:var(--read);font-size:16px}
-.feature-img{min-height:360px}
-.feature-img img{width:100%;height:100%;object-fit:cover}
 
-.hh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#111;color:#fff;border-bottom:1px solid #111}
-.hh-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding-block:56px;padding-inline-start:var(--gutter);padding-inline-end:var(--gap)}
-.hh-kicker{font-size:13px;letter-spacing:.14em}
-.hh .display{color:#fff;margin:0}
-.hh-list{margin:0;padding:0;list-style:none;font-size:16px;line-height:1.9}
-.hh-price{margin:0;font-size:28px;font-weight:700}
-.hh-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#111}
-.hh-tile{aspect-ratio:1;overflow:hidden}
-.hh-tile img{width:100%;height:100%;object-fit:cover}
 
 .vid-float{position:fixed;left:16px;bottom:16px;width:168px;aspect-ratio:9/16;background:#000;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.28);overflow:hidden}
 .vid-float video{width:100%;height:100%;object-fit:cover;display:block}
@@ -241,24 +223,35 @@ footer p{margin:4px 0}
   .strip .card:nth-child(odd){border-inline-start:0}
   .strip .card:nth-child(even){border-inline-start:1px solid #111}
   .strip-9 .card-empty,.strip-test .card-empty{display:none}
-  .feature,.hh{grid-template-columns:1fr}
-  .feature-text{padding-block:32px;padding-inline:var(--gutter)}
-  .feature-img{min-height:0;aspect-ratio:3/2}
-  .hh-text{padding-block:40px;padding-inline:var(--gutter)}
 }
 @media (max-width:640px){
   .vid-float{width:104px;left:10px;bottom:10px}
-  .vid-x{width:36px;height:36px;font-size:24px}
+  .vid-x{width:36px;height:36px;font-size:28px}
 }
 
 /* fixes: bounded feature height, no placeholder cells in short strips */
-.feature{min-height:clamp(340px,34vw,500px)}
-.feature-img{position:relative;min-height:0;overflow:hidden}
-.feature-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .strip-9 .card-empty,.strip-test .card-empty{display:none}
 @media (max-width:900px){
-  .feature{min-height:0}
-  .feature-img{aspect-ratio:3/2}
 }
 
 .was{text-decoration:line-through;opacity:.6;font-weight:400;font-size:20px;margin-inline-end:10px}
+
+
+/* strips without headings; Happy Hour card; branding card spanning two cells */
+.strip{border-top:1px solid #111}
+.card .was{font-size:13px;margin-inline-end:6px}
+.card-note{margin:4px 14px 0;font-size:13px;line-height:1.5;opacity:.8}
+.card-img.photo::after{display:none}
+.card-feature{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:start}
+.card-feature .feature-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:32px var(--gap)}
+.feature-kicker{font-size:13px;letter-spacing:.14em}
+.card-feature h2{margin:0;font-size:28px;font-weight:700;line-height:1.3}
+.card-feature p{margin:0;font-size:16px;max-width:var(--read)}
+.feature-img{position:relative;overflow:hidden;min-height:0}
+.feature-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){
+  .card-feature{grid-column:1/-1;grid-template-columns:1fr}
+  .card-feature .feature-text{padding:28px var(--gutter)}
+  .feature-img{aspect-ratio:3/2}
+}
+.vid-link{display:block;width:100%;height:100%}

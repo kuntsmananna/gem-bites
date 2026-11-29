@@ -1,1 +1,10 @@
-{"videos":[]}
+{
+  "link": "https://www.instagram.com/gemsjellybites/",
+  "videos": [
+    {"src": "/videos/event-1.mp4", "poster": "/videos/event-1.webp"},
+    {"src": "/videos/event-2.mp4", "poster": "/videos/event-2.webp"},
+    {"src": "/videos/event-3.mp4", "poster": "/videos/event-3.webp"},
+    {"src": "/videos/event-4.mp4", "poster": "/videos/event-4.webp"},
+    {"src": "/videos/event-5.mp4", "poster": "/videos/event-5.webp"}
+  ]
+}
