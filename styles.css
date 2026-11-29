@@ -153,3 +153,30 @@ button,input,select,textarea,summary{font-family:inherit}
   .hero-copy{padding:36px 20px 40px}
   .hero-btns .btn-light,.hero-btns .btn-ghost{flex:1 1 140px}
 }
+
+/* top: contact strip, giant wordmark, intro */
+.contact-strip{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;color:#111;padding:8px 24px;border-bottom:1px solid var(--line);min-height:52px}
+.contact-wa{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;color:#111}
+.contact-wa span{text-decoration:underline;text-underline-offset:3px}
+.contact-nav{display:flex;align-items:center;gap:22px;font-size:16px}
+.contact-nav a{text-decoration:none}
+.brand{display:block;padding:20px 24px 0;color:#111}
+.brand svg{display:block;width:100%;height:auto;fill:currentColor;font-family:Alef,sans-serif;direction:ltr}
+.brand-mini{display:flex;align-items:baseline;gap:20px;padding:16px 24px;text-decoration:none;border-bottom:1px solid var(--line)}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:28px 24px 36px}
+.intro-text p{margin:0 0 8px;max-width:560px;font-size:13px;line-height:1.7}
+.intro-btns{display:flex;flex-wrap:wrap;gap:12px}
+.intro-btns .btn-dark,.intro-btns .btn-outline{margin:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 28px;font-size:16px;text-decoration:none}
+.btn-outline{border:1px solid #111;color:#111;background:transparent}
+.btn-outline:hover{background:#111;color:#fff}
+.hero{min-height:0;display:block;height:clamp(360px,52vw,680px)}
+@media (max-width:820px){
+  .contact-strip{padding:8px 14px}
+  .contact-nav a{display:none}
+  .contact-wa span{font-size:13px}
+  .brand{padding:14px 14px 0}
+  .brand-mini{padding:12px 14px}
+  .intro{flex-direction:column;align-items:stretch;padding:22px 14px 28px}
+  .intro-btns .btn-dark,.intro-btns .btn-outline{flex:1 1 140px}
+  .hero{height:380px}
+}
