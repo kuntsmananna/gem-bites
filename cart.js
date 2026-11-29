@@ -106,6 +106,7 @@
       var info = el("div", "upsell-info"); var nm = el("span", "upsell-name"); var nt = el("bdi", null, p.name); var pr = el("span", "upsell-price");
       if (p.was) { var ws = el("s", "price-was", "\u20aa" + p.was); ws.setAttribute("aria-label", "\u05de\u05d7\u05d9\u05e8 \u05de\u05e7\u05d5\u05e8\u05d9"); pr.appendChild(ws); pr.appendChild(document.createTextNode(" ")); pr.appendChild(el("strong", null, "\u20aa" + p.price)); } else pr.textContent = "\u20aa" + p.price;
       nm.appendChild(nt); nm.appendChild(pr); info.appendChild(nm);
+      info.appendChild(el("span", "upsell-text", o.text));
       var b = el("button", "upsell-add", "הוספה"); b.type = "button"; b.setAttribute("aria-label", "הוספת " + p.name + " לעגלה");
       b.addEventListener("click", function () { add(o.id, 1); });
       row.appendChild(img); row.appendChild(info); row.appendChild(b); wrap.appendChild(row);
