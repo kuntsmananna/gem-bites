@@ -48,6 +48,7 @@
   function render() {
     var n = count();
     document.querySelectorAll(".cart-count").forEach(function (b) { b.textContent = n; b.hidden = n === 0; });
+    document.querySelectorAll(".cart-btn").forEach(function (b) { b.classList.toggle("has-items", n > 0); });
     listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
     if (!body) return;
     body.textContent = ""; foot.textContent = "";

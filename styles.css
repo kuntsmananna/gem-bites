@@ -448,3 +448,19 @@ footer a{color:#fff}
 @media (max-width:640px){.vid-float{width:124px}}
 
 .ab-vid img{object-position:30% 50%}
+
+
+/* cart button: outlined cubes + underline; colourful and gently hopping when the cart has items */
+.cart-btn{background:none;color:#111;border:0;border-bottom:1px solid #111;border-radius:0;padding:6px 2px;gap:10px;min-height:44px}
+.cart-btn:hover{border-bottom-width:1px;opacity:.7}
+.cart-count{background:none;color:inherit;min-width:0;height:auto;padding:0;font-size:16px;font-weight:700;border-radius:0}
+.cart-cubes{flex:none;overflow:visible}
+.cart-cubes .hex{fill:none;transition:fill .25s}
+.has-items .c1 .hex{fill:#d9342b}
+.has-items .c2 .hex{fill:#7cc242}
+.has-items .c3 .hex{fill:#f5c518}
+@keyframes cube-hop{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-2.2px)}}
+.has-items .cube{animation:cube-hop 1.9s ease-in-out infinite}
+.has-items .c2{animation-delay:.3s}
+.has-items .c3{animation-delay:.6s}
+@media (prefers-reduced-motion:reduce){.has-items .cube{animation:none}}
