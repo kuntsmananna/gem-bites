@@ -1,7 +1,8 @@
 (function () {
   var form = document.getElementById("co-form"), note = document.getElementById("co-note"), pay = document.getElementById("co-pay");
   var WA = "972503070778", cfg, TA = "תל אביב-יפו";
-  function iso(d) { return d.toISOString().slice(0, 10); }
+  function iso(d) { function z(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+  function addBusinessDays(from, n) { var x = new Date(from.getFullYear(), from.getMonth(), from.getDate()); while (n > 0) { x.setDate(x.getDate() + 1); var w = x.getDay(); if (w !== 5 && w !== 6) n--; } return x; }
   function mode() { return form.delivery.value; }
   function shipCost() { return mode() === "משלוח" ? cfg.shipping.telAviv : 0; }
   function lines() {
@@ -32,9 +33,9 @@
   }
   GemsCart.ready.then(function (d) {
     cfg = d;
-    var min = new Date(); min.setDate(min.getDate() + d.minDaysAhead);
+    var min = addBusinessDays(new Date(), d.minBusinessDays);
     form.date.min = iso(min);
-    document.getElementById("date-hint").textContent = "התאריך המוקדם ביותר: " + min.toLocaleDateString("he-IL") + " (" + d.minDaysAhead + " ימים מראש).";
+    document.getElementById("date-hint").textContent = "התאריך המוקדם ביותר: " + min.toLocaleDateString("he-IL") + " (" + d.minBusinessDays + " ימי עסקים מראש).";
     lines(); refresh();
   });
   form.addEventListener("change", function (e) { if (e.target.name === "delivery") refresh(); });

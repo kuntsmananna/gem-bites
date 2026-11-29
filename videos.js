@@ -17,8 +17,12 @@
     function load(n) { var it = list[n]; v.src = it.src; if (it.poster) v.poster = it.poster; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     v.addEventListener("ended", function () { i = (i + 1) % list.length; load(i); });
     v.addEventListener("error", function () { if (list.length > 1) { i = (i + 1) % list.length; load(i); } else box.remove(); });
-    x.type = "button"; x.className = "vid-x"; x.textContent = "×"; x.setAttribute("aria-label", "סגירת חלונית הסרטונים");
+    x.type = "button"; x.className = "vid-x"; x.setAttribute("aria-label", "סגירת חלונית הסרטונים");
+    var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), pth = document.createElementNS(NS, "path");
+    s.setAttribute("viewBox", "0 0 12 12"); s.setAttribute("width", "12"); s.setAttribute("height", "12"); s.setAttribute("aria-hidden", "true");
+    pth.setAttribute("d", "M1 1l10 10M11 1L1 11"); pth.setAttribute("stroke", "currentColor"); pth.setAttribute("stroke-width", "1"); pth.setAttribute("fill", "none"); s.appendChild(pth); x.appendChild(s);
+    var h = document.createElement("span"); h.className = "vid-handle"; h.textContent = "@gemsjellybites";
     x.addEventListener("click", function () { try { sessionStorage.setItem("gems_vid_closed", "1"); } catch (e) {} v.pause(); box.remove(); });
-    a.appendChild(v); box.appendChild(a); box.appendChild(x); document.body.appendChild(box); load(0);
+    a.appendChild(v); a.appendChild(h); box.appendChild(a); box.appendChild(x); document.body.appendChild(box); load(0);
   }).catch(function () {});
 })();

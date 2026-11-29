@@ -1,6 +1,5 @@
 {
   "currency": "ILS",
-  "minDaysAhead": 4,
   "shipping": {
     "telAviv": 60
   },
@@ -77,5 +76,6 @@
   "pickupPoints": [
     "רפידים 8, תל אביב",
     "ניצנה 20, יפו"
-  ]
+  ],
+  "minBusinessDays": 5
 }

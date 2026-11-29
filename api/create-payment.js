@@ -24,8 +24,11 @@ module.exports = async (req, res) => {
   if (delivery === "איסוף" && !pickup) return res.status(400).json({ error: "נא לבחור נקודת איסוף" });
   const date = clean(b.date, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ error: "תאריך לא תקין" });
-  const min = new Date(); min.setHours(0, 0, 0, 0); min.setDate(min.getDate() + catalog.minDaysAhead);
-  if (new Date(date) < min) return res.status(400).json({ error: `הזמנה מראש, לפחות ${catalog.minDaysAhead} ימים` });
+  // 5 business days ahead (Israel: Sunday-Thursday are business days), counted from today in Jerusalem.
+  const today = new Date(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date()) + "T00:00:00Z");
+  const min = new Date(today);
+  for (let n = catalog.minBusinessDays; n > 0;) { min.setUTCDate(min.getUTCDate() + 1); const wd = min.getUTCDay(); if (wd !== 5 && wd !== 6) n--; }
+  if (new Date(date + "T00:00:00Z") < min) return res.status(400).json({ error: `הזמנה מראש, לפחות ${catalog.minBusinessDays} ימי עסקים` });
   if (delivery === "משלוח" && !clean(b.street)) return res.status(400).json({ error: "חסרה כתובת" });
 
   const shipping = delivery === "משלוח" ? catalog.shipping.telAviv : 0;

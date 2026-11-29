@@ -12,7 +12,7 @@
   function subtotal() { return lines().reduce(function (s, l) { return s + l.p.price * l.qty; }, 0); }
   function count() { return lines().reduce(function (s, l) { return s + l.qty; }, 0); }
   function setQty(id, q) { var c = read(); if (q <= 0) delete c[id]; else c[id] = Math.min(q, 50); write(c); }
-  function add(id) { var c = read(); setQty(id, (c[id] || 0) + 1); open(); }
+  function add(id, n) { var c = read(); setQty(id, (c[id] || 0) + (n || 1)); }
 
   var drawer, backdrop, body, foot;
   function build() {
@@ -21,7 +21,7 @@
     var head = el("div", "cart-head"); head.appendChild(el("h2", null, "העגלה שלי"));
     var x = el("button", "cart-x", "×"); x.type = "button"; x.setAttribute("aria-label", "סגירה"); x.addEventListener("click", close); head.appendChild(x);
     drawer.appendChild(head);
-    drawer.appendChild(el("p", "cart-note", "הזמנה מראש, עד 4 ימים לפני האספקה. תאריך האספקה נבחר בקופה."));
+    drawer.appendChild(el("p", "cart-note", "הזמנה מראש, 5 ימי עסקים לפני האספקה. תאריך האספקה נבחר בקופה."));
     body = el("div", "cart-body"); drawer.appendChild(body);
     foot = el("div", "cart-foot"); drawer.appendChild(foot);
     document.body.appendChild(backdrop); document.body.appendChild(drawer);
@@ -62,7 +62,24 @@
   window.GemsCart = { ready: ready, lines: lines, subtotal: subtotal, clear: function () { write({}); }, read: read };
   document.addEventListener("DOMContentLoaded", function () {
     build();
-    document.querySelectorAll("[data-add]").forEach(function (b) { b.addEventListener("click", function () { ready.then(function () { add(b.dataset.add); }); }); });
+    var live = el("div", "sr-only"); live.setAttribute("aria-live", "polite"); document.body.appendChild(live);
+    document.querySelectorAll("button.buy[data-add]").forEach(function (b) {
+      var qty = 1, timer, label = b.textContent.trim();
+      var row = el("div", "buy-row"), minus = el("button", "buy-step", "\u2212"), plus = el("button", "buy-step", "+");
+      minus.type = plus.type = "button"; minus.setAttribute("aria-label", "הפחתת כמות"); plus.setAttribute("aria-label", "הגדלת כמות");
+      function paint() { b.textContent = qty > 1 ? label + " (" + qty + ")" : label; }
+      minus.addEventListener("click", function () { qty = Math.max(1, qty - 1); paint(); });
+      plus.addEventListener("click", function () { qty = Math.min(20, qty + 1); paint(); });
+      b.parentNode.insertBefore(row, b); row.appendChild(minus); row.appendChild(b); row.appendChild(plus);
+      b.addEventListener("click", function () {
+        ready.then(function () {
+          var n = qty; add(b.dataset.add, n);
+          var msg = n === 1 ? "נוסף מארז אחד לעגלה" : "נוספו " + n + " מארזים לעגלה";
+          b.classList.add("done"); b.textContent = msg + " \u2713"; live.textContent = msg;
+          clearTimeout(timer); timer = setTimeout(function () { b.classList.remove("done"); qty = 1; paint(); }, 2400);
+        });
+      });
+    });
     document.querySelectorAll("[data-cart-open]").forEach(function (b) { b.addEventListener("click", open); });
     ready.then(render);
   });
