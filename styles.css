@@ -277,3 +277,8 @@ footer p{margin:4px 0}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 .buy-n{margin-right:8px;font-weight:700}
+
+/* second fold header: title and copy centred on the same horizontal axis, equal space above and below */
+.products{padding-top:0}
+.products-head{align-items:center;padding-block:56px}
+@media (max-width:900px){.products{padding-top:0}.products-head{padding-block:36px}}
