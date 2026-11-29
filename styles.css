@@ -260,3 +260,5 @@ footer p{margin:4px 0}
   .feature{min-height:0}
   .feature-img{aspect-ratio:3/2}
 }
+
+.was{text-decoration:line-through;opacity:.6;font-weight:400;font-size:20px;margin-inline-end:10px}

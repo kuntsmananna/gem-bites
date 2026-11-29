@@ -46,7 +46,7 @@ module.exports = async (req, res) => {
   const payload = {
     Credentials: { CompanyID: Number(SUMIT_COMPANY_ID), APIKey: SUMIT_API_KEY },
     Customer: { Name: `${first} ${last}`, Phone: phone, EmailAddress: email, Address: delivery === "משלוח" ? clean(b.street) : "", City: delivery === "משלוח" ? "תל אביב-יפו" : "", ExternalIdentifier: phone },
-    Items: lines.map((l) => ({ Item: { Name: l.p.name }, Quantity: l.qty, UnitPrice: l.p.price }))
+    Items: lines.map((l) => ({ Item: { Name: l.p.summitName || l.p.name }, Quantity: l.qty, UnitPrice: l.p.price }))
       .concat(shipping ? [{ Item: { Name: "משלוח בתל אביב" }, Quantity: 1, UnitPrice: shipping }] : []),
     VATIncluded: true,
     DocumentDescription: description,

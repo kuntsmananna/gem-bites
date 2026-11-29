@@ -60,28 +60,22 @@
       "image": "images/12.gif"
     },
     {
-      "id": "tray-mirror",
-      "name": "מגש מראה מרובע",
-      "price": 60,
-      "image": "images/17.webp"
-    },
-    {
       "id": "test-1",
       "name": "בדיקה",
       "price": 1,
       "image": "images/18.webp"
+    },
+    {
+      "id": "happy-hour",
+      "name": "Happy Hour",
+      "summitName": "Happy Hour – מארז Hot, מארז Fresh, מארז Mocktail קטן ומראה גדולה",
+      "price": 910,
+      "was": 950,
+      "image": "images/happy-hour.webp"
     }
   ],
   "pickupPoints": [
     "רפידים 8, תל אביב",
     "ניצנה 20, יפו"
-  ],
-  "bundles": {
-    "happy-hour": [
-      "hot-30",
-      "fresh-30",
-      "mocktail-12",
-      "tray-mirror"
-    ]
-  }
+  ]
 }

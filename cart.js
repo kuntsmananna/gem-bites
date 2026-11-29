@@ -1,6 +1,6 @@
 /* GEMS cart: localStorage + slide-in drawer. Prices are display-only; the server re-prices from products.json. */
 (function () {
-  var KEY = "gems_cart_v1", catalog = {}, bundles = {}, ready;
+  var KEY = "gems_cart_v1", catalog = {}, ready;
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function write(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} render(); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -12,7 +12,6 @@
   function subtotal() { return lines().reduce(function (s, l) { return s + l.p.price * l.qty; }, 0); }
   function count() { return lines().reduce(function (s, l) { return s + l.qty; }, 0); }
   function setQty(id, q) { var c = read(); if (q <= 0) delete c[id]; else c[id] = Math.min(q, 50); write(c); }
-  function addMany(ids) { var c = read(); ids.forEach(function (id) { if (catalog[id]) c[id] = Math.min((c[id] || 0) + 1, 50); }); write(c); open(); }
   function add(id) { var c = read(); setQty(id, (c[id] || 0) + 1); open(); }
 
   var drawer, backdrop, body, foot;
@@ -58,14 +57,12 @@
   function close() { drawer.classList.remove("open"); backdrop.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); }
 
   ready = fetch("/products.json").then(function (r) { return r.json(); }).then(function (d) {
-    d.products.forEach(function (p) { catalog[p.id] = p; }); bundles = d.bundles || {}; return d;
+    d.products.forEach(function (p) { catalog[p.id] = p; }); return d;
   });
   window.GemsCart = { ready: ready, lines: lines, subtotal: subtotal, clear: function () { write({}); }, read: read };
   document.addEventListener("DOMContentLoaded", function () {
     build();
     document.querySelectorAll("[data-add]").forEach(function (b) { b.addEventListener("click", function () { ready.then(function () { add(b.dataset.add); }); }); });
-    document.querySelectorAll("[data-add-bundle]").forEach(function (b) { b.addEventListener("click", function () { ready.then(function () { addMany(bundles[b.dataset.addBundle] || []); }); }); });
-    ready.then(function () { document.querySelectorAll("[data-bundle-price]").forEach(function (el) { var ids = bundles[el.dataset.bundlePrice] || []; if (ids.length) el.textContent = "\u20aa" + ids.reduce(function (s, i) { return s + (catalog[i] ? catalog[i].price : 0); }, 0); }); });
     document.querySelectorAll("[data-cart-open]").forEach(function (b) { b.addEventListener("click", open); });
     ready.then(render);
   });
