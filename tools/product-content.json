@@ -276,14 +276,23 @@
  },
  "happy-hour": {
   "desc": [
-   "מארז Happy Hour של GEMS: מארז Hot, מארז Fresh, מארז Mocktail קטן ומראה גדולה להגשה, בהנחה מיוחדת על המארז."
+   "מארז Happy Hour של GEMS: שלושה מארזים ומראת הגשה גדולה, בהנחה מיוחדת על החבילה."
   ],
   "includesTitle": "המארז כולל:",
   "includes": [
-   "מארז Hot – 30 קוביות",
-   "מארז Fresh – 30 קוביות",
-   "מארז Mocktail קטן – 12 קוביות ללא אלכוהול",
-   "מראה גדולה להגשה"
+   [
+    "30 GEMS Hot Box",
+    "/product/hot-30"
+   ],
+   [
+    "30 GEMS Fresh Box",
+    "/product/fresh-30"
+   ],
+   [
+    "12 GEMS Mocktail Box",
+    "/product/mocktail-12"
+   ],
+   "מראת הגשה גדולה"
   ],
   "notes": [
    [

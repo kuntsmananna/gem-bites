@@ -469,3 +469,6 @@ footer a{color:#fff}
 .cart-btn{border-bottom:0;padding-block:8px}
 .cart-btn:hover{opacity:.7}
 .contact-wa span{text-decoration:none}
+
+.pp-list a{text-decoration:underline;text-underline-offset:3px}
+.card-note{unicode-bidi:plaintext}

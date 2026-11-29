@@ -21,7 +21,7 @@ for p in cat["products"]:
     thumbs = "" if len(imgs) < 2 else '<div class="pp-thumbs">' + "".join(
         f'<button type="button" class="pp-thumb{" on" if k==0 else ""}" data-src="/{i}" aria-label="תמונה {k+1}"><img src="/{i}" alt="" width="60" height="60"></button>' for k, i in enumerate(imgs)) + "</div>"
     desc = "".join(f"<p>{e(x)}</p>" for x in c["desc"])
-    inc = (f'<h2 class="pp-h">{e(c["includesTitle"])}</h2><ul class="pp-list">' + "".join(f"<li>{e(x)}</li>" for x in c["includes"]) + "</ul>") if c["includes"] else ""
+    inc = (f'<h2 class="pp-h">{e(c["includesTitle"])}</h2><ul class="pp-list">' + "".join((f'<li><a href="{e(x[1])}">{e(x[0])}</a></li>' if isinstance(x, list) else f"<li>{e(x)}</li>") for x in c["includes"]) + "</ul>") if c["includes"] else ""
     notes = "".join(f'<p class="pp-note"><strong>{e(a)}:</strong> {e(b)}</p>' for a, b in c["notes"])
     main = f'''<main class="pp">
   <nav class="pp-crumbs" aria-label="נתיב"><a href="/">עמוד הבית</a><span aria-hidden="true">›</span><a href="/#products">מוצרים</a><span aria-hidden="true">›</span><span aria-current="page">{e(name)}</span></nav>
