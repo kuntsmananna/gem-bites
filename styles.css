@@ -386,3 +386,41 @@ footer a{color:#fff}
 }
 .pp-info h1,.pp-crumbs [aria-current]{unicode-bidi:plaintext}
 @media (max-width:900px){.pp-media{order:-1}}
+
+
+/* about page: one ruled grid (same 1px rules as the shop) */
+.about{border-bottom:1px solid #111}
+.ab-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #111}
+.ab-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #111}
+.ab-faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #111}
+.ab-cell+.ab-cell{border-inline-start:1px solid #111}
+.ab-text{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:56px var(--gutter) 56px var(--gap);padding-inline-start:var(--gap);padding-inline-end:var(--gutter)}
+.ab-text h1{margin:0 0 6px;font-size:28px;font-weight:700;line-height:1.3}
+.ab-text p{margin:0;max-width:var(--read)}
+.ab-head h2{margin:0;font-size:48px;font-weight:200;line-height:1.15}
+.ab-photo{position:relative;overflow:hidden;min-height:360px}
+.ab-photo img,.ab-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ab-row-video .ab-vid{min-height:560px}
+.ab-row-photos .ab-photo{min-height:520px}
+.ab-steps .ab-cell,.ab-faq .ab-cell{display:flex;flex-direction:column;gap:10px;padding:36px var(--gap) 40px;padding-inline-end:var(--gutter);padding-inline-end:var(--gap)}
+.ab-steps .ab-cell:first-child,.ab-faq .ab-cell:first-child{padding-inline-end:var(--gutter)}
+.ab-n{font-size:48px;font-weight:200;line-height:1}
+.ab-steps h3,.ab-faq h3{margin:0;font-size:20px;font-weight:700;line-height:1.3}
+.ab-steps p,.ab-faq p{margin:0;font-size:16px;max-width:var(--read)}
+@media (max-width:900px){
+  .ab-row{grid-template-columns:1fr}
+  .ab-row>.ab-cell+.ab-cell{border-inline-start:0;border-top:1px solid #111}
+  .ab-row-video{display:flex;flex-direction:column}
+  .ab-text{padding:32px var(--gutter)}
+  .ab-head h2{font-size:28px}
+  .ab-photo{min-height:0;aspect-ratio:4/3}
+  .ab-row-video .ab-vid{min-height:0;aspect-ratio:9/16;max-height:80vh}
+  .ab-row-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-row-photos .ab-cell+.ab-cell{border-top:0;border-inline-start:1px solid #111}
+  .ab-row-photos .ab-photo{min-height:0;aspect-ratio:3/4}
+  .ab-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-steps .ab-cell:nth-child(n+3){border-top:1px solid #111}
+  .ab-steps .ab-cell:nth-child(odd){border-inline-start:0}
+  .ab-faq{grid-template-columns:1fr}
+  .ab-faq .ab-cell+.ab-cell{border-inline-start:0;border-top:1px solid #111}
+}
