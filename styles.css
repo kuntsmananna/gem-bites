@@ -214,8 +214,9 @@ button,input,select,textarea,summary{font-family:inherit}
 @media (max-width:820px){.hero2-text{padding-top:20px;padding-bottom:28px}.hero2-img{padding:8px 8px 24px}}
 
 .nav-logo{display:flex;align-items:center;margin-inline-end:10px}
-.nav-logo img{height:36px;width:auto}
+.nav-logo img{height:56px;width:auto}
 
 .contact-nav{flex-shrink:0}
 .nav-logo{flex:none}
-.nav-logo img{min-width:43px;flex:none}
+.nav-logo img{min-width:68px;flex:none}
+@media (max-width:820px){.nav-logo img{height:46px;min-width:56px}}
