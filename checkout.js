@@ -68,7 +68,7 @@
     var rows = GemsCart.lines().map(function (l) { return "• " + l.p.name + " × " + l.qty + " (₪" + l.p.price * l.qty + ")"; });
     var msg = ["היי GEMS, אשמח להזמין עם משלוח מחוץ לתל אביב:"].concat(rows, [
       "סכום מארזים: ₪" + GemsCart.subtotal(),
-      "שם: " + d.get("first") + " " + d.get("last"), "נייד: " + d.get("phone"),
+      "שם: " + d.get("first") + " " + d.get("last"), "נייד: " + d.get("phone_prefix") + "-" + d.get("phone_num"),
       "כתובת: " + d.get("street") + ", " + d.get("city"), "תאריך: " + d.get("date"),
       d.get("notes") ? "הערה: " + d.get("notes") : ""]).filter(Boolean).join("\n");
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
@@ -81,7 +81,8 @@
     if (mode() === "מחוץ") { whatsapp(d); return; }
     pay.disabled = true; pay.textContent = "מעבירים לתשלום…";
     var body = { items: GemsCart.lines().map(function (l) { return { id: l.id, qty: l.qty }; }) };
-    ["first", "last", "phone", "email", "delivery", "pickup", "street", "city", "date", "notes"].forEach(function (k) { body[k] = d.get(k) || ""; });
+    ["first", "last", "email", "delivery", "pickup", "street", "city", "date", "notes"].forEach(function (k) { body[k] = d.get(k) || ""; });
+    body.phone = d.get("phone_prefix") + d.get("phone_num");
     body.coupon = GemsCart.couponCode();
     fetch("/api/create-payment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })

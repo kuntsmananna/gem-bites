@@ -15,7 +15,7 @@ if (form) form.addEventListener("submit", function(e){
   var lines = [
     "היי GEMS, אשמח להצעת מחיר לאירוע:",
     "שם: " + d.get("first") + " " + d.get("last"),
-    "נייד: " + d.get("phone"),
+    "נייד: " + d.get("phone_prefix") + "-" + d.get("phone_num"),
     d.get("email") ? "אימייל: " + d.get("email") : null,
     "סוג אירוע: " + d.get("event"),
     "מספר אורחים: " + d.get("guests"),

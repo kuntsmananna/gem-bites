@@ -40,7 +40,7 @@
       <div class="two">
         <label>שם פרטי*<input name="first" autocomplete="given-name" required></label>
         <label>שם משפחה*<input name="last" autocomplete="family-name" required></label>
-        <label>נייד*<input name="phone" type="tel" autocomplete="tel" required></label>
+        <div class="phone-field"><span class="phone-label" id="ph-co">נייד*</span><div class="phone-row" role="group" aria-labelledby="ph-co"><select name="phone_prefix" aria-label="קידומת" required><option value="">קידומת</option><option>050</option><option>051</option><option>052</option><option>053</option><option>054</option><option>055</option><option>058</option></select><input name="phone_num" type="tel" inputmode="numeric" pattern="[0-9]{7}" maxlength="7" autocomplete="tel-national" placeholder="1234567" aria-label="7 הספרות האחרונות" required></div></div>
         <label>אימייל לקבלה*<input name="email" type="email" autocomplete="email" required></label>
       </div>
     </fieldset>

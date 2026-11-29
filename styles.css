@@ -472,3 +472,13 @@ footer a{color:#fff}
 
 .pp-list a{text-decoration:underline;text-underline-offset:3px}
 .card-note{unicode-bidi:plaintext}
+
+/* phone: prefix select + 7 digits */
+.phone-field{display:flex;flex-direction:column;gap:4px;font-size:13px;min-width:0}
+.phone-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;direction:ltr}
+.phone-row select,.phone-row input{font:inherit;font-size:16px;padding:8px;border:1px solid #111;background:transparent;border-radius:0;min-height:44px;width:100%;direction:ltr;text-align:start}
+.phone-row select{padding-inline:8px}
+.event-form .phone-field{grid-column:1/-1}
+.phone-row{grid-template-columns:110px minmax(0,1fr)}
+.phone-row input::placeholder{opacity:.5}
+.event-form label:has([name=email]){grid-column:1/-1}

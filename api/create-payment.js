@@ -16,8 +16,8 @@ module.exports = async (req, res) => {
     .filter((l) => l.p && l.qty >= 1 && l.qty <= 50);
   if (!lines.length) return res.status(400).json({ error: "העגלה ריקה" });
 
-  const first = clean(b.first, 60), last = clean(b.last, 60), phone = clean(b.phone, 30), email = clean(b.email, 120);
-  if (!first || !last || !phone || !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: "פרטים חסרים" });
+  const first = clean(b.first, 60), last = clean(b.last, 60), phone = clean(b.phone, 30).replace(/\D/g, ""), email = clean(b.email, 120);
+  if (!first || !last || !/^05[0-58]\d{7}$/.test(phone) || !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: "פרטים חסרים" });
   // "מחוץ" (delivery outside Tel Aviv) is arranged on WhatsApp at a different price, never paid here.
   if (b.delivery !== "משלוח" && b.delivery !== "איסוף") return res.status(400).json({ error: "משלוח מחוץ לתל אביב מתואם בוואטסאפ" });
   const delivery = b.delivery;
