@@ -514,3 +514,6 @@ footer a{color:#fff}
 .upsell-add:hover{background:#111;color:#fff}
 .upsell-name{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .upsell-price{font-weight:400;white-space:nowrap}
+
+.vid-handle{display:flex;align-items:center;justify-content:center;gap:5px}
+.vid-ig{flex:none}
