@@ -12,7 +12,7 @@ products = [
  ("12 GEMS Hot Box", 150, None, "10.webp"),
  ("9 GEMS Mix Box", 135, None, "11.webp"),
  ("9 GEMS מארז טעם אחד", 120, None, "12.gif"),
- ("GEMS Gift Card", 80, None, "14.webp"),
+ ("GEMS Gift Card", 100, None, "14.webp"),
  ("מגש שקוף 3 קומות", 350, None, "15.webp"),
  ("מגש מראה מרובע", 60, None, "17.webp"),
 ]
