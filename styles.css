@@ -240,17 +240,7 @@ footer p{margin:4px 0}
 .card .was{font-size:13px;margin-inline-end:6px}
 .card-note{margin:4px 14px 0;font-size:13px;line-height:1.5;opacity:.8}
 .card-img.photo::after{display:none}
-.card-feature{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:start}
-.card-feature .feature-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:32px var(--gap)}
-.feature-kicker{font-size:13px;letter-spacing:.14em}
-.card-feature h2{margin:0;font-size:28px;font-weight:700;line-height:1.3}
-.card-feature p{margin:0;font-size:16px;max-width:var(--read)}
-.feature-img{position:relative;overflow:hidden;min-height:0}
-.feature-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){
-  .card-feature{grid-column:1/-1;grid-template-columns:1fr}
-  .card-feature .feature-text{padding:28px var(--gutter)}
-  .feature-img{aspect-ratio:3/2}
 }
 .vid-link{display:block;width:100%;height:100%}
 
@@ -294,3 +284,12 @@ footer p{margin:4px 0}
 
 /* Happy Hour card: info area a shade darker than the other products */
 .card-hh{background:#eddcd5}
+
+
+/* branding card: photo on top, text below, same anatomy as the products; same shade as Happy Hour */
+.card-feature{grid-column:span 2;background:#eddcd5}
+.card-feature .card-img{aspect-ratio:2/1}
+.card-feature .card-head{padding-bottom:4px}
+.card-feature .card-note{margin:0 14px 14px;text-align:start}
+.buy-row-single{grid-template-columns:minmax(0,1fr)}
+.buy-row .buy{display:flex;align-items:center;justify-content:center;text-decoration:none}
