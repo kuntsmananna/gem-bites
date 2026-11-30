@@ -82,7 +82,7 @@ module.exports = async (req, res) => {
     const url = j && j.Data && j.Data.RedirectURL;
     if (!url) { console.error("Summit refused", j && j.UserErrorMessage); return res.status(502).json({ error: "שירות התשלום לא זמין כרגע" }); }
     const token = order.sign({
-      id: orderId, items: lines.map((l) => ({ name: l.p.name, qty: l.qty })), first, last, phone, email, delivery,
+      id: orderId, items: lines.map((l) => ({ id: l.p.id, name: l.p.name, qty: l.qty, price: l.p.price })), shipping, first, last, phone, email, delivery,
       pickup, street: delivery === "משלוח" ? clean(b.street) : "", city: delivery === "משלוח" ? "תל אביב-יפו" : "",
       date, notes: clean(b.notes, 300), coupon: couponCode, total,
     });

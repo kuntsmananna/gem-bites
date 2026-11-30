@@ -2,7 +2,21 @@
 // then notifies Aviv once per payment (e-mail + WhatsApp, whichever channels are configured).
 const { verify } = require("./_order");
 const { notify } = require("./_notify");
-const done = new Set();   // best-effort de-duplication inside one running instance
+const done = new Set();
+
+// Hands the paid order to the internal order system (Jimgem). Needs ORDER_INTAKE_URL + ORDER_INTAKE_SECRET;
+// without them it does nothing. Failures are logged, never shown to the customer; the intake dedupes by order id.
+async function pushToOrderSystem(ord, paymentId) {
+  const { ORDER_INTAKE_URL, ORDER_INTAKE_SECRET } = process.env;
+  if (!ord || !ORDER_INTAKE_URL || !ORDER_INTAKE_SECRET) return;
+  try {
+    const r = await fetch(ORDER_INTAKE_URL, {
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${ORDER_INTAKE_SECRET}` },
+      body: JSON.stringify({ ...ord, orderId: ord.id, paymentId }),
+    });
+    if (!r.ok) console.error("order intake refused", r.status, await r.text());
+  } catch (e) { console.error("order intake error", e); }
+}   // best-effort de-duplication inside one running instance
 
 module.exports = async (req, res) => {
   const b = req.method === "POST" ? (typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {}) : {};
@@ -20,7 +34,9 @@ module.exports = async (req, res) => {
     let notified = null;
     if (paid && req.method === "POST" && !done.has(id)) {
       done.add(id);
-      notified = await notify(verify(b.token), id);   // no/invalid token -> short "payment received" notice
+      const ord = verify(b.token);
+      notified = await notify(ord, id);   // no/invalid token -> short "payment received" notice
+      await pushToOrderSystem(ord, id);
     }
     return res.status(200).json({ paid, notified });
   } catch (e) {
