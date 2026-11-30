@@ -52,9 +52,24 @@ async function whatsapp(o, paymentId) {
   return "sent";
 }
 
+// WhatsApp ping through CallMeBot (free, unofficial) for when there is no second number for the official API.
+// Deliberately short and without the customer's phone, e-mail or address: those go by e-mail and into the order system.
+// Setup: Aviv messages the CallMeBot number "I allow callmebot to send me messages" and gets an apikey.
+async function callmebot(o, paymentId) {
+  const { CALLMEBOT_PHONE, CALLMEBOT_APIKEY } = process.env;
+  if (!CALLMEBOT_PHONE || !CALLMEBOT_APIKEY) return "skipped";
+  const text = o
+    ? `הזמנה חדשה באתר ${o.id}\n${lines(o).items}\n${fmtDate(o.date)} · ${o.delivery}\nשולם ₪${o.total}\nהפרטים במייל ובמערכת ההזמנות`
+    : `התקבל תשלום חדש באתר (${paymentId}). פרטים ב-Summit.`;
+  const q = new URLSearchParams({ phone: CALLMEBOT_PHONE.replace(/[^\d+]/g, ""), text, apikey: CALLMEBOT_APIKEY });
+  const r = await fetch("https://api.callmebot.com/whatsapp.php?" + q.toString());
+  if (!r.ok) throw new Error("callmebot " + r.status + " " + (await r.text()).slice(0, 200));
+  return "sent";
+}
+
 async function notify(o, paymentId) {
   const out = {};
-  for (const [k, fn] of [["email", email], ["whatsapp", whatsapp]]) {
+  for (const [k, fn] of [["email", email], ["whatsapp", whatsapp], ["callmebot", callmebot]]) {
     try { out[k] = await fn(o, paymentId); } catch (e) { out[k] = "failed"; console.error("notify " + k + " failed:", e.message); }
   }
   return out;
