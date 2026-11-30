@@ -1,6 +1,12 @@
-// Confirms with Summit that a payment really succeeded (the success page never trusts the URL alone).
+// Confirms with Summit that a payment really succeeded (the success page never trusts the URL alone),
+// then notifies Aviv once per payment (e-mail + WhatsApp, whichever channels are configured).
+const { verify } = require("./_order");
+const { notify } = require("./_notify");
+const done = new Set();   // best-effort de-duplication inside one running instance
+
 module.exports = async (req, res) => {
-  const id = String(req.query.id || "").replace(/[^\w-]/g, "").slice(0, 64);
+  const b = req.method === "POST" ? (typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {}) : {};
+  const id = String(b.id || req.query.id || "").replace(/[^\w-]/g, "").slice(0, 64);
   const { SUMIT_COMPANY_ID, SUMIT_API_KEY } = process.env;
   if (!id || !SUMIT_COMPANY_ID || !SUMIT_API_KEY) return res.status(200).json({ paid: false });
   try {
@@ -10,7 +16,13 @@ module.exports = async (req, res) => {
     });
     const j = await r.json();
     const p = j && j.Data && j.Data.Payment;
-    return res.status(200).json({ paid: !!(p && p.ValidPayment) });
+    const paid = !!(p && p.ValidPayment);
+    let notified = null;
+    if (paid && req.method === "POST" && !done.has(id)) {
+      done.add(id);
+      notified = await notify(verify(b.token), id);   // no/invalid token -> short "payment received" notice
+    }
+    return res.status(200).json({ paid, notified });
   } catch (e) {
     console.error("verify error", e);
     return res.status(200).json({ paid: false });

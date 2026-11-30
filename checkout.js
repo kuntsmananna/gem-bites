@@ -114,6 +114,7 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (!x.ok) throw new Error(x.j && x.j.error || "שגיאה");
+        if (x.j.token) { try { localStorage.setItem("gems_pending_order", x.j.token); } catch (e) {} }
         if (x.j.demo) { location.href = "/success?demo=1"; return; }
         location.href = x.j.url;
       })

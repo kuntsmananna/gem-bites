@@ -3,6 +3,7 @@
 // Without SUMIT_COMPANY_ID / SUMIT_API_KEY it runs in demo mode and charges nothing.
 const catalog = require("../products.json");
 const coupons = require("./_coupons");
+const order = require("./_order");
 
 const clean = (v, max = 200) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
 
@@ -51,8 +52,9 @@ module.exports = async (req, res) => {
   const origin = SITE_URL || `https://${req.headers.host}`;
   const orderId = "GEMS-" + Date.now().toString(36).toUpperCase();
   const description = [
-    `הזמנה ${orderId}`, `${delivery} בתאריך ${date}`,
+    `הזמנה ${orderId}`, `${delivery} בתאריך ${order.fmtDate(date)}`,
     delivery === "משלוח" ? `כתובת: ${clean(b.street)}, תל אביב-יפו` : `נקודת איסוף: ${pickup}`,
+    `טלפון: ${order.fmtPhone(phone)}`, `מייל: ${email}`,
     couponCode && `קופון: ${couponCode} (-₪${discount})`,
     clean(b.notes, 300) && `הערה: ${clean(b.notes, 300)}`,
   ].filter(Boolean).join(" | ");
@@ -79,7 +81,12 @@ module.exports = async (req, res) => {
     const j = await r.json();
     const url = j && j.Data && j.Data.RedirectURL;
     if (!url) { console.error("Summit refused", j && j.UserErrorMessage); return res.status(502).json({ error: "שירות התשלום לא זמין כרגע" }); }
-    return res.status(200).json({ url });
+    const token = order.sign({
+      id: orderId, items: lines.map((l) => ({ name: l.p.name, qty: l.qty })), first, last, phone, email, delivery,
+      pickup, street: delivery === "משלוח" ? clean(b.street) : "", city: delivery === "משלוח" ? "תל אביב-יפו" : "",
+      date, notes: clean(b.notes, 300), coupon: couponCode, total,
+    });
+    return res.status(200).json({ url, token });
   } catch (e) {
     console.error("Summit error", e);
     return res.status(502).json({ error: "שירות התשלום לא זמין כרגע" });
