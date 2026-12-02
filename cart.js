@@ -19,13 +19,13 @@
     if (!code) { couponMsg = "נא להזין קוד קופון"; render(); return Promise.resolve(false); }
     if (!lines().length) { coupon = null; render(); return Promise.resolve(false); }
     return fetch("/api/coupon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code, items: items() }) })
-      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error("שגיאה " + r.status); return r.json(); })
       .then(function (j) {
         if (j.valid) { coupon = { code: j.code, discount: j.discount, freeShipping: !!j.freeShipping }; couponMsg = ""; save(j.code); }
         else { coupon = null; save(""); couponMsg = silent ? "" : j.error || "קוד הקופון לא תקין"; }
         render(); return !!j.valid;
       })
-      .catch(function () { if (!silent) couponMsg = "לא הצלחנו לבדוק את הקופון, נסו שוב"; render(); return false; });
+      .catch(function (e) { if (!silent) couponMsg = "לא הצלחנו לבדוק את הקופון" + (e && e.message ? " (" + e.message + ")" : "") + ", נסו שוב"; render(); return false; });
   }
   function removeCoupon() { coupon = null; couponMsg = ""; save(""); render(); }
   function count() { return lines().reduce(function (s, l) { return s + l.qty; }, 0); }
@@ -120,7 +120,7 @@
     var b = el("button", "coupon-btn", "החלה"); b.type = "submit";
     row.appendChild(inp); row.appendChild(b); f.appendChild(lab); f.appendChild(row);
     var msg = el("p", "coupon-msg", couponMsg); msg.setAttribute("role", "alert"); f.appendChild(msg);
-    f.addEventListener("submit", function (e) { e.preventDefault(); b.disabled = true; applyCode(inp.value, false).then(function () { b.disabled = false; }); });
+    f.addEventListener("submit", function (e) { e.preventDefault(); b.disabled = true; msg.textContent = "בודקים את הקוד…"; applyCode(inp.value, false).then(function () { b.disabled = false; }); });
     return f;
   }
   function open() { drawer.classList.add("open"); backdrop.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); }
