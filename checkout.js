@@ -20,7 +20,10 @@
   }
   function refresh() {
     var m = mode(), addr = document.getElementById("addr"), city = form.city;
-    document.getElementById("pickup-wrap").hidden = m !== "איסוף";
+    // The two pickup rows are the choice; the select below only carries it to the form data.
+    document.getElementById("pickup-wrap").hidden = true;
+    var pk = form.querySelector("[name=delivery]:checked");
+    if (pk && pk.dataset.pickup) form.pickup.value = pk.dataset.pickup;
     document.getElementById("elsewhere-hint").hidden = m !== "מחוץ";
     document.getElementById("delivery-warning").hidden = m === "איסוף";
     addr.hidden = m === "איסוף";
