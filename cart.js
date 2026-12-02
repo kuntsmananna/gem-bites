@@ -4,10 +4,15 @@
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function write(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} render(); if (coupon) { clearTimeout(timer2); timer2 = setTimeout(function () { applyCode(coupon.code, true); }, 250); } }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function baseOf(k) { return String(k).split("~")[0]; }
+  function flavorOf(k) {
+    var p = catalog[baseOf(k)], key = String(k).split("~")[1];
+    return p && p.flavors && key ? (p.flavors.filter(function (f) { return f.key === key; })[0] || null) : null;
+  }
   function lines() {
     var c = read();
-    return Object.keys(c).filter(function (id) { return catalog[id] && c[id] > 0; })
-      .map(function (id) { return { id: id, qty: c[id], p: catalog[id] }; });
+    return Object.keys(c).filter(function (k) { var p = catalog[baseOf(k)]; return p && c[k] > 0 && (!p.flavors || flavorOf(k)); })
+      .map(function (k) { var p = catalog[baseOf(k)], f = flavorOf(k); return { id: k, base: p.id, flavor: f, qty: c[k], p: p, name: p.name + (f ? " \u2013 " + f.name : "") }; });
   }
   function subtotal() { return lines().reduce(function (s, l) { return s + l.p.price * l.qty; }, 0); }
   function discount() { return coupon ? Math.min(coupon.discount, subtotal()) : 0; }
@@ -30,10 +35,10 @@
   function removeCoupon() { coupon = null; couponMsg = ""; save(""); render(); }
   function count() { return lines().reduce(function (s, l) { return s + l.qty; }, 0); }
   function setQty(id, q) {
-    var c = read(), cap = (catalog[id] && catalog[id].maxQty) || 50;
+    var c = read(), cap = (catalog[baseOf(id)] && catalog[baseOf(id)].maxQty) || 50;
     if (q <= 0) delete c[id]; else c[id] = Math.min(q, cap);
-    var hasMain = Object.keys(c).some(function (k) { return c[k] > 0 && catalog[k] && !catalog[k].offer; });
-    if (!hasMain) Object.keys(c).forEach(function (k) { if (catalog[k] && catalog[k].offer) delete c[k]; });
+    var hasMain = Object.keys(c).some(function (k) { return c[k] > 0 && catalog[baseOf(k)] && !catalog[baseOf(k)].offer; });
+    if (!hasMain) Object.keys(c).forEach(function (k) { if (catalog[baseOf(k)] && catalog[baseOf(k)].offer) delete c[k]; });
     write(c);
   }
   function add(id, n) { var c = read(); setQty(id, (c[id] || 0) + (n || 1)); }
@@ -62,9 +67,9 @@
     if (!ls.length) { body.appendChild(el("p", "cart-empty", "העגלה ריקה. בחרו מארז ←")); return; }
     ls.forEach(function (l) {
       var row = el("div", "cart-row");
-      var img = el("img"); img.src = "/" + l.p.image; img.alt = l.p.name; img.width = 72; img.height = 72; row.appendChild(img);
+      var img = el("img"); img.src = "/" + l.p.image; img.alt = l.name; img.width = 72; img.height = 72; row.appendChild(img);
       var info = el("div", "cart-info");
-      var top = el("div", "cart-top"); var nmw = el("span"); nmw.appendChild(el("bdi", null, l.p.name)); if (l.p.note) nmw.appendChild(el("small", "row-note", l.p.note)); top.appendChild(nmw);
+      var top = el("div", "cart-top"); var nmw = el("span"); nmw.appendChild(el("bdi", null, l.name)); if (l.p.note) nmw.appendChild(el("small", "row-note", l.p.note)); top.appendChild(nmw);
       var pw = el("strong"); if (l.p.was) { pw.appendChild(el("s", "price-was", "\u20aa" + l.p.was * l.qty)); pw.appendChild(document.createTextNode(" ")); } pw.appendChild(document.createTextNode("\u20aa" + l.p.price * l.qty)); top.appendChild(pw); info.appendChild(top);
       var ctl = el("div", "cart-ctl"), q = el("div", "qty");
       [["−", -1, "הפחתה"], [String(l.qty), 0], ["+", 1, "הוספה"]].forEach(function (s) {
@@ -90,9 +95,9 @@
     var go = el("a", "btn-dark cart-go", "מעבר לקופה ←"); go.href = "/checkout"; foot.appendChild(go);
   }
   function upsellOffers(ls) {
-    var ids = ls.map(function (l) { return l.id; });
+    var ids = ls.map(function (l) { return l.base; });
     if (ids.indexOf("happy-hour") !== -1) return [];            // already includes a Mocktail box and a mirror
-    var boxes = ls.reduce(function (s, l) { return l.id === "tray-mirror" || l.p.offer ? s : s + l.qty; }, 0);
+    var boxes = ls.reduce(function (s, l) { return l.base === "tray-mirror" || l.p.offer ? s : s + l.qty; }, 0);
     var out = [];
     if (ids.indexOf("mocktail-12") === -1 && ids.indexOf("mocktail-12-offer") === -1 && catalog["mocktail-12-offer"]) out.push({ id: "mocktail-12-offer", text: "בהריון, עם ילדים או מישהי שפחות מתאים לה אלכוהול? מארז מוקטייל ללא אלכוהול במחיר מיוחד." });
     if (boxes >= 2 && ids.indexOf("tray-mirror") === -1 && catalog["tray-mirror"]) out.push({ id: "tray-mirror", text: "מזמינות כמה מארזים? מגש מראה יעשה את ההגשה הכי בסטייל." });
@@ -146,13 +151,21 @@
       b.parentNode.insertBefore(row, b); row.appendChild(minus); row.appendChild(b); row.appendChild(plus);
       b.addEventListener("click", function () {
         ready.then(function () {
-          var n = qty; add(b.dataset.add, n);
+          var key = b.dataset.add, fp = catalog[key] && catalog[key].flavors, fmsg = document.querySelector(".pp-flavor-msg");
+          if (fp) {
+            var sel = document.querySelector("input[name=flavor]:checked");
+            if (!sel) { if (fmsg) { fmsg.hidden = false; fmsg.scrollIntoView({ block: "center", behavior: "smooth" }); } return; }
+            key += "~" + sel.value;
+          }
+          if (fmsg) fmsg.hidden = true;
+          var n = qty; add(key, n);
           var msg = n === 1 ? "נוסף מארז אחד לעגלה" : "נוספו " + n + " מארזים לעגלה";
           b.classList.add("done"); b.textContent = msg + " \u2713"; live.textContent = msg;
           clearTimeout(timer); timer = setTimeout(function () { b.classList.remove("done"); qty = 1; paint(); }, 2400);
         });
       });
     });
+    document.querySelectorAll("input[name=flavor]").forEach(function (r) { r.addEventListener("change", function () { var m = document.querySelector(".pp-flavor-msg"); if (m) m.hidden = true; }); });
     document.querySelectorAll("[data-cart-open]").forEach(function (b) { b.addEventListener("click", open); });
     // phone menu: hamburger + panel built from the existing nav links (single source of truth)
     var nav = document.querySelector(".contact-nav");

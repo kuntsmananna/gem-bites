@@ -23,16 +23,21 @@ for p in cat["products"]:
         f'<button type="button" class="pp-thumb{" on" if k==0 else ""}" data-src="/{i}" aria-label="תמונה {k+1}"><img src="/{i}" alt="" width="60" height="60"></button>' for k, i in enumerate(imgs)) + "</div>"
     desc = "".join(f"<p>{e(x)}</p>" for x in c["desc"])
     inc = (f'<h2 class="pp-h">{e(c["includesTitle"])}</h2><ul class="pp-list">' + "".join((f'<li><a href="{e(x[1])}">{e(x[0])}</a></li>' if isinstance(x, list) else f"<li>{e(x)}</li>") for x in c["includes"]) + "</ul>") if c["includes"] else ""
+    if p.get("flavors"):   # a flavour must be chosen before the box goes into the cart: the list becomes a picker
+        inc = (f'<fieldset class="pp-flavors"><legend class="pp-h">{e(c["includesTitle"].replace("קוביות בטעם אחד של:", "קוביות. בחרו טעם:"))}*</legend>'
+               + "".join(f'<label class="opt"><input type="radio" name="flavor" value="{e(f["key"])}"> <span>{e(f["name"])}</span></label>' for f in p["flavors"])
+               + '</fieldset><p class="pp-flavor-msg" role="alert" hidden>נא לבחור טעם לפני ההוספה לעגלה.</p>')
     notes = "".join(f'<p class="pp-note"><strong>{e(a)}:</strong> {e(b)}</p>' for a, b in c["notes"])
+    buy = f'<button class="buy" data-add="{pid}">הוספה לעגלה</button>'
+    buy_top, buy_bottom = ("", f"      {buy}\n") if p.get("flavors") else (f"      {buy}\n", "")   # a flavoured box is bought after the flavour is chosen
     main = f'''<main class="pp">
   <nav class="pp-crumbs" aria-label="נתיב"><a href="/">עמוד הבית</a><span aria-hidden="true">›</span><a href="/#products">מוצרים</a><span aria-hidden="true">›</span><span aria-current="page">{e(name)}</span></nav>
   <div class="pp-grid">
     <div class="pp-info">
       <div class="pp-title"><h1>{e(name)}</h1><p class="pp-price">{price}</p></div>
-      <button class="buy" data-add="{pid}">הוספה לעגלה</button>
-      <div class="pp-desc">{desc}</div>
+{buy_top}      <div class="pp-desc">{desc}</div>
       {inc}
-      <div class="pp-notes">{notes}</div>
+{buy_bottom}      <div class="pp-notes">{notes}</div>
     </div>
     <div class="pp-media">
       <div class="pp-main"><img id="pp-main" src="/{imgs[0]}" alt="{e(name)}" width="900" height="900"></div>

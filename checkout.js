@@ -11,7 +11,7 @@
     ls.forEach(function (l) {
       var r = document.createElement("div"); r.className = "co-line";
       var im = document.createElement("img"); im.src = "/" + l.p.image; im.alt = ""; im.width = 48; im.height = 48;
-      var t = document.createElement("span"); var nb = document.createElement("bdi"); nb.textContent = l.p.name; var q = document.createElement("bdi"); q.dir = "ltr"; q.textContent = "\u00d7" + l.qty; t.appendChild(nb); t.appendChild(document.createTextNode(" ")); t.appendChild(q);
+      var t = document.createElement("span"); var nb = document.createElement("bdi"); nb.textContent = l.name; var q = document.createElement("bdi"); q.dir = "ltr"; q.textContent = "\u00d7" + l.qty; t.appendChild(nb); t.appendChild(document.createTextNode(" ")); t.appendChild(q);
       var p = document.createElement("strong"); if (l.p.was) { var ws = document.createElement("s"); ws.className = "price-was"; ws.textContent = "\u20aa" + l.p.was * l.qty; p.appendChild(ws); p.appendChild(document.createTextNode(" ")); } p.appendChild(document.createTextNode("\u20aa" + l.p.price * l.qty)); if (l.p.note) { var nn = document.createElement("small"); nn.className = "row-note"; nn.textContent = l.p.note; t.appendChild(nn); }
       r.appendChild(im); r.appendChild(t); r.appendChild(p); box.appendChild(r);
     });
@@ -76,7 +76,7 @@
   var dlg = document.getElementById("city-dialog");
   function cityDialog() {
     if (!dlg) return;
-    var lines = GemsCart.lines().map(function (l) { return "\u2022 " + l.p.name + " \u00d7 " + l.qty; });
+    var lines = GemsCart.lines().map(function (l) { return "\u2022 " + l.name + " \u00d7 " + l.qty; });
     var msg = ["\u05d4\u05d9\u05d9 GEMS, \u05d0\u05e9\u05de\u05d7 \u05dc\u05ea\u05d0\u05dd \u05de\u05e9\u05dc\u05d5\u05d7 \u05dc" + form.city.value.trim() + ":"].concat(lines).join("\n");
     document.getElementById("cd-wa").href = "https://wa.me/972503070778?text=" + encodeURIComponent(msg);
     if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
@@ -93,7 +93,7 @@
   });
   form.addEventListener("change", function (e) { if (e.target.name === "delivery") refresh(); });
   function whatsapp(d) {
-    var rows = GemsCart.lines().map(function (l) { return "• " + l.p.name + " × " + l.qty + " (₪" + l.p.price * l.qty + ")"; });
+    var rows = GemsCart.lines().map(function (l) { return "• " + l.name + " × " + l.qty + " (₪" + l.p.price * l.qty + ")"; });
     var msg = ["היי GEMS, אשמח להזמין עם משלוח מחוץ לתל אביב:"].concat(rows, [
       "סכום מארזים: ₪" + GemsCart.subtotal(),
       "שם: " + d.get("first") + " " + d.get("last"), "נייד: " + d.get("phone_prefix") + "-" + d.get("phone_num"),

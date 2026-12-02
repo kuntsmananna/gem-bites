@@ -56,7 +56,17 @@
       "id": "single-9",
       "name": "9 GEMS מארז טעם אחד",
       "price": 120,
-      "image": "images/12.gif"
+      "image": "images/12.gif",
+      "flavors": [
+        { "key": "arak", "name": "ערק לימונים" },
+        { "key": "jasmine", "name": "ג׳סמין" },
+        { "key": "gt", "name": "ג׳ין אנד טוניק" },
+        { "key": "midori", "name": "מידורי סאוור" },
+        { "key": "lychee", "name": "ליצ׳י מרטיני" },
+        { "key": "margarita", "name": "מרגריטה" },
+        { "key": "vodka-berry", "name": "וודקה פירות יער" },
+        { "key": "kir", "name": "קיר רויאל/סנגריה" }
+      ]
     },
     {
       "id": "happy-hour",
