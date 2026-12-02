@@ -53,7 +53,7 @@ button,input,select,textarea,summary{font-family:inherit}
 .brand{display:block;color:#111}
 .brand svg{display:block;width:100%;height:auto;fill:currentColor;font-family:var(--font);direction:ltr}
 
-.hero2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;border-bottom:1px solid #111}
+.hero2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch;border-bottom:1px solid #111}
 .hero2-text{display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding-block:32px 56px;padding-inline-start:var(--gutter);padding-inline-end:var(--gap)}
 .intro-text p{margin:0 0 12px;max-width:var(--read);font-size:16px;line-height:1.7}
 .intro-btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -162,8 +162,8 @@ button,input,select,textarea,summary{font-family:inherit}
   .display{font-size:28px}
   .hero2{grid-template-columns:1fr}
   .hero2-text{padding:8px var(--gutter) 28px}
-  .hero2-img{padding:8px var(--gutter) 28px}
-  .hero2-img img{margin-inline:auto;max-width:640px}
+  .hero2-img{padding:8px 0 28px}
+  .hero2-img img{margin-inline:auto;max-width:900px}
   .products{padding-top:40px}
   .products-head{row-gap:16px;padding-bottom:24px}
   .products-copy,.products-title{grid-column:1/-1}
