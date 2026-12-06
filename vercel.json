@@ -1,1 +1,121 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/product-page/12-gems-hot-box",
+      "destination": "/product/hot-12",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/gems-fresh-box",
+      "destination": "/product/fresh-30",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/gems-hot-box",
+      "destination": "/product/hot-30",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/gems-signature-box",
+      "destination": "/product/signature-30",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/gems-mocktail-box",
+      "destination": "/product/mocktail-12",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/12-gems-mix-box",
+      "destination": "/product/mix-12",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/12-gems-fresh-box",
+      "destination": "/product/fresh-12",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/9-gems-mix-box",
+      "destination": "/product/mix-9",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/9-gems-מארז-טעימות",
+      "destination": "/product/single-9",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/9-gems-%D7%9E%D7%90%D7%A8%D7%96-%D7%98%D7%A2%D7%99%D7%9E%D7%95%D7%AA",
+      "destination": "/product/single-9",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/מגש-מראה-מרובע",
+      "destination": "/product/tray-mirror",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%9E%D7%92%D7%A9-%D7%9E%D7%A8%D7%90%D7%94-%D7%9E%D7%A8%D7%95%D7%91%D7%A2",
+      "destination": "/product/tray-mirror",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/מגש-שקוף-3-קומות",
+      "destination": "/#products",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/%D7%9E%D7%92%D7%A9-%D7%A9%D7%A7%D7%95%D7%A3-3-%D7%A7%D7%95%D7%9E%D7%95%D7%AA",
+      "destination": "/#products",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/gems-gift-card",
+      "destination": "/#products",
+      "permanent": true
+    },
+    {
+      "source": "/gift-card",
+      "destination": "/#products",
+      "permanent": true
+    },
+    {
+      "source": "/category/summer-menu-2026",
+      "destination": "/#products",
+      "permanent": true
+    },
+    {
+      "source": "/coming-soon-01",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/coming-soon-01-1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/מדיניות-פרטיות",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/תנאי-שימוש",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%9E%D7%95%D7%A9",
+      "destination": "/terms",
+      "permanent": true
+    }
+  ]
+}

@@ -6,8 +6,8 @@
 // Discounts apply to the products only, never to shipping.
 const COUPONS = {
   // TEMPORARY payment-test code: the whole order costs 1 shekel (shipping waived).
-  // Works only on preview deployments and expires soon; DELETE this line before going live.
-  "TEST1": { payTotal: 1, testOnly: true, expires: "2026-12-06" },
+  // Refused in production (apply() checks VERCEL_ENV), so it only works on preview deployments; delete it when testing is done.
+  "TEST1": { payTotal: 1, testOnly: true, expires: "2027-03-01" },
 };
 
 function apply(rawCode, subtotal) {
